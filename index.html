@@ -41,8 +41,17 @@
     padding:20px;border-radius:var(--radius);margin-bottom:16px;
     background:linear-gradient(135deg,var(--surface) 0%,var(--surface-2) 100%);
     border:1px solid var(--border);box-shadow:var(--shadow);}
+  .hero-main{flex:1 1 320px;min-width:0;}
+  .hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
   .brand-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.04em;
-    color:var(--accent);background:var(--accent-soft);padding:5px 10px;border-radius:999px;margin-bottom:8px;}
+    color:var(--accent);background:var(--accent-soft);padding:5px 10px;border-radius:999px;}
+  .lang-switch{display:inline-flex;align-items:center;background:var(--surface-2);border:1px solid var(--border);
+    border-radius:999px;padding:3px;gap:2px;flex:0 0 auto;}
+  .lang-btn{border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:800;letter-spacing:.02em;
+    padding:6px 13px;border-radius:999px;cursor:pointer;line-height:1.1;min-height:32px;transition:.15s;}
+  .lang-btn:hover{color:var(--ink);}
+  .lang-btn.active{background:var(--ink);color:#fff;box-shadow:0 2px 6px rgba(28,34,46,.25);}
+  .lang-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
   h1{margin:0 0 6px;font-family:'Jua',-apple-system,sans-serif;font-weight:400;
     font-size:clamp(26px,5vw,36px);line-height:1.15;letter-spacing:-.01em;}
   .sub{margin:0;color:var(--muted);font-size:14px;max-width:580px;}
@@ -50,8 +59,9 @@
   .steps-mini{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap;}
   .steps-mini li{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--muted);
     background:var(--surface);border:1px solid var(--border);padding:5px 10px 5px 5px;border-radius:999px;}
-  .steps-mini li span{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;
+  .steps-mini li .num{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;
     border-radius:50%;background:var(--ink);color:#fff;font-size:11px;font-weight:700;}
+  .steps-mini li .step-txt{font-size:12px;}
 
   /* ---------- Layout ---------- */
   .grid{display:grid;grid-template-columns:1fr;gap:16px;}
@@ -249,22 +259,28 @@
 <div class="wrap">
 
   <header class="hero">
-    <div>
-      <span class="brand-tag">🇰🇷 K-한글 3D 키링 스튜디오</span>
-      <h1>나만의 한글 이름 키링 만들기</h1>
-      <p class="sub">이름·글씨체·색상을 고르면 실시간으로 미리보기! 마음에 드는 디자인을 담고 <b>주문 내용을 복사해 카카오톡</b>으로 보내주세요.</p>
+    <div class="hero-main">
+      <div class="hero-top">
+        <span class="brand-tag" data-i18n="brandTag">🇰🇷 K-한글 3D 키링 스튜디오</span>
+        <div class="lang-switch" role="group" aria-label="Language / 언어">
+          <button class="lang-btn active" type="button" data-lang="ko" aria-pressed="true">한국어</button>
+          <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+      <h1 data-i18n="heroTitle">나만의 한글 이름 키링 만들기</h1>
+      <p class="sub" data-i18n-html="heroSub">이름·글씨체·색상을 고르면 실시간으로 미리보기! 마음에 드는 디자인을 담고 <b>주문 내용을 복사해 카카오톡</b>으로 보내주세요.</p>
     </div>
-    <ol class="steps-mini" aria-label="주문 순서">
-      <li><span>1</span>디자인</li>
-      <li><span>2</span>목록에 담기</li>
-      <li><span>3</span>복사 → 카톡</li>
+    <ol class="steps-mini" aria-label="주문 순서" data-i18n-aria-label="stepsAria">
+      <li><span class="num">1</span><span class="step-txt" data-i18n="step1">디자인</span></li>
+      <li><span class="num">2</span><span class="step-txt" data-i18n="step2">목록에 담기</span></li>
+      <li><span class="num">3</span><span class="step-txt" data-i18n="step3">복사 → 카톡</span></li>
     </ol>
   </header>
 
   <div class="grid">
     <!-- ===== Left: Customizer ===== -->
-    <section class="card" aria-label="키링 디자인">
-      <h2>✨ 실시간 미리보기</h2>
+    <section class="card" aria-label="키링 디자인" data-i18n-aria-label="customizeAria">
+      <h2 data-i18n="previewTitle">✨ 실시간 미리보기</h2>
 
       <div class="stage">
         <div class="stage-inner">
@@ -286,103 +302,103 @@
       <p class="spec-note" id="specNote">2색 윤곽형 · 주아체 (Jua) · 크림/네이비 · 구멍 2.8mm · 소형 약 51×20mm</p>
 
       <!-- Style -->
-      <div class="seg" role="group" aria-label="스타일">
-        <button class="seg-btn active" id="styleTwo" type="button" aria-pressed="true">🎨 2색 윤곽형<small>(바탕판+글자)</small></button>
-        <button class="seg-btn" id="styleOne" type="button" aria-pressed="false">⚡ 단색 글자일체형<small>(한 가지 색)</small></button>
+      <div class="seg" role="group" aria-label="스타일" data-i18n-aria-label="styleAria">
+        <button class="seg-btn active" id="styleTwo" type="button" aria-pressed="true"><span data-i18n="styleTwoBtn">🎨 2색 윤곽형</span><small data-i18n="styleTwoSub">(바탕판+글자)</small></button>
+        <button class="seg-btn" id="styleOne" type="button" aria-pressed="false"><span data-i18n="styleOneBtn">⚡ 단색 글자일체형</span><small data-i18n="styleOneSub">(한 가지 색)</small></button>
       </div>
 
       <!-- Top line -->
       <div class="field">
         <div class="label-row">
-          <label class="fld-label" for="nameInput">이름 / 문구 <span class="tag req">윗줄</span></label>
+          <label class="fld-label" for="nameInput"><span data-i18n="nameLabel">이름 / 문구</span> <span class="tag req" data-i18n="nameTag">윗줄</span></label>
           <label class="heart-toggle" for="heartToggle">
             <input type="checkbox" id="heartToggle">
-            <span class="heart-pill">♥ 하트 넣기</span>
+            <span class="heart-pill" data-i18n="heartLabel">♥ 하트 넣기</span>
           </label>
         </div>
-        <input type="text" id="nameInput" value="김향숙" placeholder="예: 이예람" maxlength="14" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <input type="text" id="nameInput" value="김향숙" placeholder="예: 이예람" data-i18n-placeholder="namePlaceholder" maxlength="14" autocomplete="off" autocapitalize="off" spellcheck="false">
       </div>
 
       <!-- Bottom line -->
       <div class="field">
-        <label class="fld-label" for="bottomInput">아래 문구 <span class="tag">선택</span></label>
-        <input type="text" id="bottomInput" value="" placeholder="예: 714-476-7368 (비우면 1줄)" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <label class="fld-label" for="bottomInput"><span data-i18n="bottomLabel">아래 문구</span> <span class="tag" data-i18n="bottomTag">선택</span></label>
+        <input type="text" id="bottomInput" value="" placeholder="예: 714-476-7368 (비우면 1줄)" data-i18n-placeholder="bottomPlaceholder" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false">
       </div>
 
       <!-- Font -->
       <div class="group">
-        <span class="fld-label">글씨체 (폰트)</span>
+        <span class="fld-label" data-i18n="fontLabel">글씨체 (폰트)</span>
         <div class="chips" id="fontChips"></div>
       </div>
 
       <!-- Colors -->
       <div class="group">
-        <span class="fld-label">색상 (바탕 / 글자)</span>
+        <span class="fld-label" data-i18n="colorLabel">색상 (바탕 / 글자)</span>
         <div class="presets" id="colorPresets"></div>
       </div>
 
       <!-- Hole -->
       <div class="group">
-        <span class="fld-label">고리 구멍 크기</span>
-        <div class="seg seg-hole" id="holeBtns" role="group" aria-label="고리 구멍 크기">
-          <button class="seg-btn active" type="button" data-hole="2.8" aria-pressed="true">2.8mm <small>(기본)</small></button>
+        <span class="fld-label" data-i18n="holeLabel">고리 구멍 크기</span>
+        <div class="seg seg-hole" id="holeBtns" role="group" aria-label="고리 구멍 크기" data-i18n-aria-label="holeAria">
+          <button class="seg-btn active" type="button" data-hole="2.8" aria-pressed="true">2.8mm <small data-i18n="hole28Sub">(기본)</small></button>
           <button class="seg-btn" type="button" data-hole="3.0" aria-pressed="false">3.0mm</button>
         </div>
       </div>
 
-      <button class="btn btn-add" id="addBtn" type="button">+ 주문 목록에 담기</button>
-      <p class="add-hint">이름이 다른 키링을 여러 개 담아 한 번에 주문할 수 있어요.</p>
+      <button class="btn btn-add" id="addBtn" type="button" data-i18n="addBtn">+ 주문 목록에 담기</button>
+      <p class="add-hint" data-i18n="addHint">이름이 다른 키링을 여러 개 담아 한 번에 주문할 수 있어요.</p>
       <div class="toast" id="addToast" role="status" aria-live="polite"></div>
     </section>
 
     <!-- ===== Right: Order + Guide ===== -->
     <div class="col">
-      <section class="card" id="orderCard" aria-label="주문 목록">
+      <section class="card" id="orderCard" aria-label="주문 목록" data-i18n-aria-label="orderCardAria">
         <div class="card-head">
-          <h2>🧾 주문 목록 <span class="count-pill" id="orderCount">0</span></h2>
-          <button class="link-btn" id="clearBtn" type="button" style="visibility:hidden">목록 비우기</button>
+          <h2><span data-i18n="orderTitle">🧾 주문 목록</span> <span class="count-pill" id="orderCount">0</span></h2>
+          <button class="link-btn" id="clearBtn" type="button" style="visibility:hidden" data-i18n="clearBtn">목록 비우기</button>
         </div>
         <ul class="order-list" id="orderList"></ul>
         <div class="copy-area">
-          <button class="btn btn-primary btn-copy" id="copyBtn" type="button">📋 주문 내용 복사하기</button>
-          <p class="copy-hint" id="copyHint">누르면 주문 내용이 복사되고, 아래에 전체 내용이 표시돼요.</p>
+          <button class="btn btn-primary btn-copy" id="copyBtn" type="button" data-i18n="copyBtn">📋 주문 내용 복사하기</button>
+          <p class="copy-hint" id="copyHint" data-i18n="copyHintDefault">누르면 주문 내용이 복사되고, 아래에 전체 내용이 표시돼요.</p>
           <div class="fallback" id="fallback">
-            <label for="orderText">주문 내용 — 자동 복사가 안 되면 길게 눌러 전체 선택 후 복사하세요</label>
+            <label for="orderText" data-i18n="fallbackLabel">주문 내용 — 자동 복사가 안 되면 길게 눌러 전체 선택 후 복사하세요</label>
             <textarea id="orderText" readonly rows="8"></textarea>
-            <button class="btn btn-secondary btn-small" id="selectAllBtn" type="button">텍스트 전체 선택</button>
+            <button class="btn btn-secondary btn-small" id="selectAllBtn" type="button" data-i18n="selectAllBtn">텍스트 전체 선택</button>
           </div>
         </div>
       </section>
 
-      <section class="card" aria-label="주문 방법">
-        <h2>📌 주문 방법</h2>
+      <section class="card" aria-label="주문 방법" data-i18n-aria-label="howtoAria">
+        <h2 data-i18n="howtoTitle">📌 주문 방법</h2>
         <ol class="howto">
-          <li><span class="step-n">1</span><div><b>디자인 고르기</b>이름·아래 문구·글씨체·색상·고리 구멍 크기를 고르고 미리보기로 확인해요.</div></li>
-          <li><span class="step-n">2</span><div><b>목록에 담기</b>‘+ 주문 목록에 담기’로 원하는 키링을 모두 담아요.</div></li>
-          <li><span class="step-n">3</span><div><b>카톡으로 보내기</b>‘📋 주문 내용 복사하기’를 누른 뒤 카카오톡에 붙여넣어 보내요.</div></li>
+          <li><span class="step-n">1</span><div><b data-i18n="howto1T">디자인 고르기</b><span data-i18n="howto1B">이름·아래 문구·글씨체·색상·고리 구멍 크기를 고르고 미리보기로 확인해요.</span></div></li>
+          <li><span class="step-n">2</span><div><b data-i18n="howto2T">목록에 담기</b><span data-i18n="howto2B">‘+ 주문 목록에 담기’로 원하는 키링을 모두 담아요.</span></div></li>
+          <li><span class="step-n">3</span><div><b data-i18n="howto3T">카톡으로 보내기</b><span data-i18n="howto3B">‘📋 주문 내용 복사하기’를 누른 뒤 카카오톡에 붙여넣어 보내요.</span></div></li>
         </ol>
       </section>
 
-      <section class="card" aria-label="제작 안내">
-        <h2>ℹ️ 제작 안내</h2>
+      <section class="card" aria-label="제작 안내" data-i18n-aria-label="infoAria">
+        <h2 data-i18n="infoTitle">ℹ️ 제작 안내</h2>
         <ul class="info-list">
-          <li><b>2색 윤곽형</b> — 바탕판 위에 글자를 얹은 2색 키링</li>
-          <li><b>단색 글자일체형</b> — 한 가지 색, 글자 뒤 상·하단 연결바와 고리로 이어 붙인 키링</li>
-          <li><b>크기</b> — 소형 약 51×20mm · 고리 구멍 2.8mm / 3.0mm</li>
-          <li><b>재질</b> — PLA 3D 프린팅 맞춤 제작</li>
+          <li><b data-i18n="info1T">2색 윤곽형</b> — <span data-i18n="info1B">바탕판 위에 글자를 얹은 2색 키링</span></li>
+          <li><b data-i18n="info2T">단색 글자일체형</b> — <span data-i18n="info2B">한 가지 색, 글자 뒤 상·하단 연결바와 고리로 이어 붙인 키링</span></li>
+          <li><b data-i18n="info3T">크기</b> — <span data-i18n="info3B">소형 약 51×20mm · 고리 구멍 2.8mm / 3.0mm</span></li>
+          <li><b data-i18n="info4T">재질</b> — <span data-i18n="info4B">PLA 3D 프린팅 맞춤 제작</span></li>
         </ul>
-        <p class="muted-note">제작 기간·가격·전달 방법은 카카오톡에서 주문 내용을 확인한 뒤 안내드려요.</p>
+        <p class="muted-note" data-i18n="mutedNote">제작 기간·가격·전달 방법은 카카오톡에서 주문 내용을 확인한 뒤 안내드려요.</p>
       </section>
     </div>
   </div>
 
-  <p class="footer-note">K-한글 3D 키링 스튜디오 · 주문은 카카오톡으로 보내주세요 💌</p>
+  <p class="footer-note" data-i18n="footerNote">K-한글 3D 키링 스튜디오 · 주문은 카카오톡으로 보내주세요 💌</p>
 </div>
 
 <!-- Mobile sticky bar -->
 <div class="sticky-bar" id="stickyBar" aria-hidden="true">
   <span class="sticky-text" id="stickyText">🧾 주문 목록 0개</span>
-  <button class="btn btn-primary" id="stickyBtn" type="button">주문 내용 보기 ↓</button>
+  <button class="btn btn-primary" id="stickyBtn" type="button" data-i18n="stickyBtn">주문 내용 보기 ↓</button>
 </div>
 
 <script>
@@ -390,24 +406,122 @@
   'use strict';
 
   var FONTS = [
-    { id:'Gaegu', label:'개구체 (Gaegu)', short:'개구체', family:"'Gaegu', sans-serif" },
-    { id:'Jua', label:'주아체 (Jua)', short:'주아체', family:"'Jua', sans-serif" },
-    { id:'DoHyeon', label:'도현체 (Do Hyeon)', short:'도현체', family:"'DoHyeon', sans-serif" },
-    { id:'BlackHanSans', label:'블랙한산스 (Black Han Sans)', short:'블랙한산스', family:"'BlackHanSans', sans-serif" }
+    { id:'Gaegu', ko:'개구체 (Gaegu)', en:'Gaegu (Handwritten)', shortKo:'개구체', shortEn:'Gaegu', family:"'Gaegu', sans-serif" },
+    { id:'Jua', ko:'주아체 (Jua)', en:'Jua (Rounded)', shortKo:'주아체', shortEn:'Jua', family:"'Jua', sans-serif" },
+    { id:'DoHyeon', ko:'도현체 (Do Hyeon)', en:'Do Hyeon (Bold)', shortKo:'도현체', shortEn:'Do Hyeon', family:"'DoHyeon', sans-serif" },
+    { id:'BlackHanSans', ko:'블랙한산스 (Black Han Sans)', en:'Black Han Sans (Heavy)', shortKo:'블랙한산스', shortEn:'Black Han Sans', family:"'BlackHanSans', sans-serif" }
   ];
 
   var PRESETS = [
-    { id:'cream-navy', name:'크림/네이비', base:{ name:'크림', hex:'#F3EADB' }, letter:{ name:'네이비', hex:'#1E293B' } },
-    { id:'white-black', name:'화이트/블랙', base:{ name:'화이트', hex:'#FFFFFF' }, letter:{ name:'블랙', hex:'#1A1A1E' } },
-    { id:'cream-coral', name:'크림/코랄', base:{ name:'크림', hex:'#F3EADB' }, letter:{ name:'코랄', hex:'#DF5567' } },
-    { id:'mint-navy', name:'민트/네이비', base:{ name:'민트', hex:'#BFE9DD' }, letter:{ name:'네이비', hex:'#1E293B' } },
-    { id:'pink-white', name:'핑크/화이트', base:{ name:'핑크', hex:'#F7B5C8' }, letter:{ name:'화이트', hex:'#FFFFFF' } },
-    { id:'navy-white', name:'네이비/화이트', base:{ name:'네이비', hex:'#1E293B' }, letter:{ name:'화이트', hex:'#FFFFFF' } }
+    { id:'cream-navy', ko:'크림/네이비', en:'Cream / Navy', base:{ ko:'크림', en:'Cream', hex:'#F3EADB' }, letter:{ ko:'네이비', en:'Navy', hex:'#1E293B' } },
+    { id:'white-black', ko:'화이트/블랙', en:'White / Black', base:{ ko:'화이트', en:'White', hex:'#FFFFFF' }, letter:{ ko:'블랙', en:'Black', hex:'#1A1A1E' } },
+    { id:'cream-coral', ko:'크림/코랄', en:'Cream / Coral', base:{ ko:'크림', en:'Cream', hex:'#F3EADB' }, letter:{ ko:'코랄', en:'Coral', hex:'#DF5567' } },
+    { id:'mint-navy', ko:'민트/네이비', en:'Mint / Navy', base:{ ko:'민트', en:'Mint', hex:'#BFE9DD' }, letter:{ ko:'네이비', en:'Navy', hex:'#1E293B' } },
+    { id:'pink-white', ko:'핑크/화이트', en:'Pink / White', base:{ ko:'핑크', en:'Pink', hex:'#F7B5C8' }, letter:{ ko:'화이트', en:'White', hex:'#FFFFFF' } },
+    { id:'navy-white', ko:'네이비/화이트', en:'Navy / White', base:{ ko:'네이비', en:'Navy', hex:'#1E293B' }, letter:{ ko:'화이트', en:'White', hex:'#FFFFFF' } }
   ];
 
+  var I18N = {
+    ko: {
+      docTitle: 'K-한글 3D 키링 주문 스튜디오',
+      brandTag: '🇰🇷 K-한글 3D 키링 스튜디오',
+      heroTitle: '나만의 한글 이름 키링 만들기',
+      heroSub: '이름·글씨체·색상을 고르면 실시간으로 미리보기! 마음에 드는 디자인을 담고 <b>주문 내용을 복사해 카카오톡</b>으로 보내주세요.',
+      stepsAria: '주문 순서', step1: '디자인', step2: '목록에 담기', step3: '복사 → 카톡',
+      customizeAria: '키링 디자인', previewTitle: '✨ 실시간 미리보기',
+      styleAria: '스타일', styleTwoBtn: '🎨 2색 윤곽형', styleTwoSub: '(바탕판+글자)', styleOneBtn: '⚡ 단색 글자일체형', styleOneSub: '(한 가지 색)',
+      nameLabel: '이름 / 문구', nameTag: '윗줄', heartLabel: '♥ 하트 넣기', namePlaceholder: '예: 이예람',
+      bottomLabel: '아래 문구', bottomTag: '선택', bottomPlaceholder: '예: 714-476-7368 (비우면 1줄)',
+      fontLabel: '글씨체 (폰트)', colorLabel: '색상 (바탕 / 글자)',
+      holeLabel: '고리 구멍 크기', holeAria: '고리 구멍 크기', hole28Sub: '(기본)',
+      addBtn: '+ 주문 목록에 담기', addHint: '이름이 다른 키링을 여러 개 담아 한 번에 주문할 수 있어요.',
+      orderCardAria: '주문 목록', orderTitle: '🧾 주문 목록', clearBtn: '목록 비우기', clearArmed: '정말 비울까요?',
+      copyBtn: '📋 주문 내용 복사하기', copyHintDefault: '누르면 주문 내용이 복사되고, 아래에 전체 내용이 표시돼요.',
+      copyDone: '복사 완료! 카카오톡에 붙여넣어 보내주세요. 아래에서 내용도 확인할 수 있어요.',
+      copyFail: '자동 복사가 제한됐어요. 아래 상자를 길게 눌러 전체 선택 후 복사해 주세요.',
+      fallbackLabel: '주문 내용 — 자동 복사가 안 되면 길게 눌러 전체 선택 후 복사하세요',
+      selectAllBtn: '텍스트 전체 선택',
+      howtoAria: '주문 방법', howtoTitle: '📌 주문 방법',
+      howto1T: '디자인 고르기', howto1B: '이름·아래 문구·글씨체·색상·고리 구멍 크기를 고르고 미리보기로 확인해요.',
+      howto2T: '목록에 담기', howto2B: '‘+ 주문 목록에 담기’로 원하는 키링을 모두 담아요.',
+      howto3T: '카톡으로 보내기', howto3B: '‘📋 주문 내용 복사하기’를 누른 뒤 카카오톡에 붙여넣어 보내요.',
+      infoAria: '제작 안내', infoTitle: 'ℹ️ 제작 안내',
+      info1T: '2색 윤곽형', info1B: '바탕판 위에 글자를 얹은 2색 키링',
+      info2T: '단색 글자일체형', info2B: '한 가지 색, 글자 뒤 상·하단 연결바와 고리로 이어 붙인 키링',
+      info3T: '크기', info3B: '소형 약 51×20mm · 고리 구멍 2.8mm / 3.0mm',
+      info4T: '재질', info4B: 'PLA 3D 프린팅 맞춤 제작',
+      mutedNote: '제작 기간·가격·전달 방법은 카카오톡에서 주문 내용을 확인한 뒤 안내드려요.',
+      footerNote: 'K-한글 3D 키링 스튜디오 · 주문은 카카오톡으로 보내주세요 💌', stickyBtn: '주문 내용 보기 ↓',
+      stickyPrefix: '🧾 주문 목록 ', stickySuffix: '개',
+      styleTwoName: '2색 윤곽형', styleOneName: '단색 글자일체형',
+      holeTagPrefix: '고리 구멍 ', holeWord: '구멍', sizeNote: '소형 약 51×20mm',
+      nameFallback: '이름', singleSuffix: ' (단색)', bottomPrefix: '아래 문구: ',
+      editTxt: '수정', editAriaSuffix: ' 수정', delAriaSuffix: ' 삭제',
+      emptyHtml: '아직 담긴 키링이 없어요.<br>위에서 디자인하고 <b>+ 주문 목록에 담기</b>를 눌러보세요.',
+      toastDeleted: '목록에서 삭제했어요.', toastLoaded: '디자인을 불러왔어요. 고친 뒤 다시 담아주세요!',
+      toastNeedName: '이름(문구)을 먼저 입력해 주세요.', toastAddedPrefix: '주문 목록에 담았어요! (총 ', toastAddedSuffix: '개)',
+      toastSelectAll: '전체 선택했어요. 복사해 주세요.', toastCleared: '주문 목록을 비웠어요.',
+      toastCopiedEmpty: '목록이 비어 있어 지금 디자인 1개로 주문 내용을 복사했어요!',
+      toastCopiedPrefix: '주문 내용 ', toastCopiedSuffix: '개를 복사했어요! 카카오톡에 붙여넣어 보내주세요.',
+      toastCopyFail: '자동 복사가 안 되면 아래 상자를 길게 눌러 복사해 주세요.'
+    },
+    en: {
+      docTitle: 'K-Hangul 3D Keyring Order Studio',
+      brandTag: '🇰🇷 K-Hangul 3D Keyring Studio',
+      heroTitle: 'Design Your Own Hangul Name Keyring',
+      heroSub: 'Pick a name, font, and colors for a live preview! Add the designs you like, then <b>copy your order and send it on KakaoTalk</b>.',
+      stepsAria: 'Order steps', step1: 'Design', step2: 'Add to Order', step3: 'Copy → KakaoTalk',
+      customizeAria: 'Keyring design', previewTitle: '✨ Live Preview',
+      styleAria: 'Style', styleTwoBtn: '🎨 2-Color Outline', styleTwoSub: '(Base + Text)', styleOneBtn: '⚡ 1-Color Unified', styleOneSub: '(Single color)',
+      nameLabel: 'Name / Text', nameTag: 'Top line', heartLabel: '♥ Add heart', namePlaceholder: 'e.g. 이예람',
+      bottomLabel: 'Bottom line', bottomTag: 'Optional', bottomPlaceholder: 'e.g. 714-476-7368 (blank = 1 line)',
+      fontLabel: 'Font', colorLabel: 'Colors (Base / Text)',
+      holeLabel: 'Keyring hole size', holeAria: 'Keyring hole size', hole28Sub: '(Default)',
+      addBtn: '+ Add to Order', addHint: 'Add as many keyrings as you like and order them all at once.',
+      orderCardAria: 'Order list', orderTitle: '🧾 Order List', clearBtn: 'Clear all', clearArmed: 'Really clear?',
+      copyBtn: '📋 Copy Order for KakaoTalk / Text', copyHintDefault: 'Tap to copy your order — the full text also appears below.',
+      copyDone: 'Copied! Paste it into KakaoTalk. You can check the text below too.',
+      copyFail: 'Automatic copy was blocked. Long-press the box below, select all, and copy.',
+      fallbackLabel: 'Order text — if auto-copy doesn\'t work, long-press, select all, and copy',
+      selectAllBtn: 'Select All Text',
+      howtoAria: 'How to order', howtoTitle: '📌 How to Order',
+      howto1T: 'Pick a design', howto1B: 'Choose the name, bottom line, font, colors, and hole size, then check the preview.',
+      howto2T: 'Add to your order', howto2B: 'Tap ‘+ Add to Order’ for every keyring you want.',
+      howto3T: 'Send on KakaoTalk', howto3B: 'Tap ‘📋 Copy Order for KakaoTalk / Text’, then paste it into KakaoTalk.',
+      infoAria: 'Product details', infoTitle: 'ℹ️ Product Details',
+      info1T: '2-Color Outline', info1B: 'Two-color keyring with the text layered on a base plate',
+      info2T: '1-Color Unified', info2B: 'One color — letters joined by top and bottom bars and a ring',
+      info3T: 'Size', info3B: 'Small approx. 51×20mm · Hole 2.8mm / 3.0mm',
+      info4T: 'Material', info4B: 'Custom 3D-printed PLA',
+      mutedNote: 'Production time, pricing, and delivery details will be confirmed after we check your order on KakaoTalk.',
+      footerNote: 'K-Hangul 3D Keyring Studio · Please send orders via KakaoTalk 💌', stickyBtn: 'View Order ↓',
+      stickyPrefix: '🧾 Order list: ', stickySuffix: '',
+      styleTwoName: '2-Color Outline', styleOneName: '1-Color Unified',
+      holeTagPrefix: 'Hole ', holeWord: 'Hole', sizeNote: 'Small approx. 51×20mm',
+      nameFallback: 'Name', singleSuffix: ' (single color)', bottomPrefix: 'Bottom line: ',
+      editTxt: 'Edit', editAriaSuffix: ' edit', delAriaSuffix: ' delete',
+      emptyHtml: 'No keyrings added yet.<br>Design one above and tap <b>+ Add to Order</b>.',
+      toastDeleted: 'Removed from your order.', toastLoaded: 'Design loaded — edit it and add it again!',
+      toastNeedName: 'Please enter a name or text first.', toastAddedPrefix: 'Added to your order! (', toastAddedSuffix: ' total)',
+      toastSelectAll: 'Selected all — please copy.', toastCleared: 'Order list cleared.',
+      toastCopiedEmpty: 'Your list is empty, so the current design was copied as one item!',
+      toastCopiedPrefix: 'Copied ', toastCopiedSuffix: ' item(s)! Paste into KakaoTalk.',
+      toastCopyFail: 'If auto-copy fails, long-press the box below to copy.'
+    }
+  };
+
   var CART_KEY = 'k_hangul_keyring_cart_v1';
+  var LANG_KEY = 'k_hangul_keyring_lang_v1';
   var DEFAULT_FONT = 'Jua';
   var DEFAULT_PRESET = 'cream-navy';
+  var lang = 'ko';
+  try { if (localStorage.getItem(LANG_KEY) === 'en') lang = 'en'; } catch (e) {}
+
+  function t(key){ return (I18N[lang] && I18N[lang][key] != null) ? I18N[lang][key] : (I18N.ko[key] || key); }
+  function fontLabel(f){ return lang === 'en' ? f.en : f.ko; }
+  function fontShort(f){ return lang === 'en' ? f.shortEn : f.shortKo; }
+  function presetName(p){ return lang === 'en' ? p.en : p.ko; }
+  function colorName(c){ return lang === 'en' ? c.en : c.ko; }
 
   var state = {
     name: '김향숙',
@@ -464,8 +578,9 @@
     return luminance(preset.letter.hex) > 0.85 ? preset.base : preset.letter;
   }
   function colorText(style, preset){
-    if (style === 'one') return singleColorOf(preset).name + ' (단색)';
-    return preset.name + ' (바탕 ' + preset.base.name + ' · 글자 ' + preset.letter.name + ')';
+    if (style === 'one') return colorName(singleColorOf(preset)) + t('singleSuffix');
+    if (lang === 'en') return presetName(preset) + ' (base ' + colorName(preset.base) + ' · text ' + colorName(preset.letter) + ')';
+    return presetName(preset) + ' (바탕 ' + colorName(preset.base) + ' · 글자 ' + colorName(preset.letter) + ')';
   }
 
   var toastTimer = null;
@@ -492,7 +607,7 @@
     kr.style.setProperty('--one-dark', darken(one.hex, 0.30));
     kr.style.setProperty('--hole-px', state.hole === '3.0' ? '22px' : '20px');
 
-    var name = state.name.trim() || '이름';
+    var name = state.name.trim() || t('nameFallback');
     var bottom = state.bottom.trim();
     var texts = $('texts');
     texts.style.fontFamily = font.family;
@@ -512,11 +627,11 @@
     lb.style.display = bottom ? 'flex' : 'none';
     $('lineBottomText').textContent = bottom;
 
-    $('holeTag').textContent = '고리 구멍 ' + state.hole + 'mm';
+    $('holeTag').textContent = t('holeTagPrefix') + state.hole + 'mm';
 
-    var styleTxt = state.style === 'one' ? '단색 글자일체형' : '2색 윤곽형';
-    var colTxt = state.style === 'one' ? (one.name + ' (단색)') : preset.name;
-    $('specNote').textContent = styleTxt + ' · ' + font.label + ' · ' + colTxt + ' · 구멍 ' + state.hole + 'mm · 소형 약 51×20mm';
+    var styleTxt = state.style === 'one' ? t('styleOneName') : t('styleTwoName');
+    var colTxt = state.style === 'one' ? (colorName(one) + t('singleSuffix')) : presetName(preset);
+    $('specNote').textContent = styleTxt + ' · ' + fontLabel(font) + ' · ' + colTxt + ' · ' + t('holeWord') + ' ' + state.hole + 'mm · ' + t('sizeNote');
   }
 
   function syncButtons(){
@@ -549,7 +664,7 @@
       b.dataset.font = f.id;
       b.style.fontFamily = f.family;
       b.style.fontWeight = '400';
-      b.textContent = f.label;
+      b.textContent = fontLabel(f);
       b.addEventListener('click', function(){
         state.fontId = f.id;
         syncButtons();
@@ -573,7 +688,7 @@
       pair.appendChild(i1); pair.appendChild(i2);
       var nm = document.createElement('span');
       nm.className = 'pname';
-      nm.textContent = p.name;
+      nm.textContent = presetName(p);
       b.appendChild(pair); b.appendChild(nm);
       b.addEventListener('click', function(){
         state.presetId = p.id;
@@ -613,12 +728,23 @@
     try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {}
   }
 
+  function updateControlLabels(){
+    var fchips = document.querySelectorAll('#fontChips .chip');
+    for (var i=0;i<fchips.length;i++) fchips[i].textContent = fontLabel(getFont(fchips[i].dataset.font));
+    var pnames = document.querySelectorAll('#colorPresets .preset .pname');
+    var presets = document.querySelectorAll('#colorPresets .preset');
+    for (var j=0;j<presets.length;j++){
+      var nm = presets[j].querySelector('.pname');
+      if (nm) nm.textContent = presetName(getPreset(presets[j].dataset.preset));
+    }
+  }
+
   function itemMeta(it){
     var font = getFont(it.fontId);
     var preset = getPreset(it.presetId);
-    var styleTxt = it.style === 'one' ? '단색 글자일체형' : '2색 윤곽형';
-    var colTxt = it.style === 'one' ? (singleColorOf(preset).name + ' (단색)') : preset.name;
-    return styleTxt + ' · ' + font.short + ' · ' + colTxt + ' · 구멍 ' + it.hole + 'mm';
+    var styleTxt = it.style === 'one' ? t('styleOneName') : t('styleTwoName');
+    var colTxt = it.style === 'one' ? (colorName(singleColorOf(preset)) + t('singleSuffix')) : presetName(preset);
+    return styleTxt + ' · ' + fontShort(font) + ' · ' + colTxt + ' · ' + t('holeWord') + ' ' + it.hole + 'mm';
   }
 
   function buildOrderItem(it, idx){
@@ -644,7 +770,7 @@
     if (it.bottom) {
       var bm = document.createElement('div');
       bm.className = 'oi-meta';
-      bm.textContent = '아래 문구: ' + it.bottom;
+      bm.textContent = t('bottomPrefix') + it.bottom;
       main.appendChild(bm);
     }
     var meta = document.createElement('div');
@@ -655,16 +781,16 @@
     var actions = document.createElement('div');
     actions.className = 'oi-actions';
     var edit = document.createElement('button');
-    edit.type = 'button'; edit.className = 'icon-btn'; edit.textContent = '수정';
-    edit.setAttribute('aria-label', it.name + ' 수정');
+    edit.type = 'button'; edit.className = 'icon-btn'; edit.textContent = t('editTxt');
+    edit.setAttribute('aria-label', it.name + t('editAriaSuffix'));
     edit.addEventListener('click', function(){ loadItem(it.id); });
     var del = document.createElement('button');
     del.type = 'button'; del.className = 'icon-btn del'; del.textContent = '✕';
-    del.setAttribute('aria-label', it.name + ' 삭제');
+    del.setAttribute('aria-label', it.name + t('delAriaSuffix'));
     del.addEventListener('click', function(){
       cart = cart.filter(function(x){ return x.id !== it.id; });
       saveCart(); renderCart();
-      showToast('목록에서 삭제했어요.', 'ok', 1800);
+      showToast(t('toastDeleted'), 'ok', 1800);
     });
     actions.appendChild(edit); actions.appendChild(del);
 
@@ -677,7 +803,7 @@
   function resetClearBtn(){
     clearArmed = false;
     clearTimeout(clearTimer);
-    clearBtn.textContent = '목록 비우기';
+    clearBtn.textContent = t('clearBtn');
     clearBtn.style.color = '';
   }
 
@@ -690,14 +816,14 @@
     if (!cart.length) {
       var empty = document.createElement('li');
       empty.className = 'order-empty';
-      empty.innerHTML = '아직 담긴 키링이 없어요.<br>위에서 디자인하고 <b>+ 주문 목록에 담기</b>를 눌러보세요.';
+      empty.innerHTML = t('emptyHtml');
       orderListEl.appendChild(empty);
     } else {
       cart.forEach(function(it, idx){ orderListEl.appendChild(buildOrderItem(it, idx)); });
     }
 
     stickyBar.classList.toggle('show', cart.length > 0);
-    stickyText.textContent = '🧾 주문 목록 ' + cart.length + '개';
+    stickyText.textContent = t('stickyPrefix') + cart.length + t('stickySuffix');
   }
 
   function currentItem(){
@@ -727,12 +853,12 @@
     syncButtons();
     updatePreview();
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
-    showToast('디자인을 불러왔어요. 고친 뒤 다시 담아주세요!', 'ok', 2600);
+    showToast(t('toastLoaded'), 'ok', 2600);
   }
 
   function addToCart(){
     var name = state.name.trim();
-    if (!name) { showToast('이름(문구)을 먼저 입력해 주세요.'); nameInput.focus(); return; }
+    if (!name) { showToast(t('toastNeedName')); nameInput.focus(); return; }
     cart.push({
       id: 'k' + Date.now() + Math.random().toString(36).slice(2,6),
       name: name.slice(0, 20),
@@ -748,12 +874,30 @@
     orderCountEl.classList.remove('bump');
     void orderCountEl.offsetWidth;
     orderCountEl.classList.add('bump');
-    showToast('주문 목록에 담았어요! (총 ' + cart.length + '개)', 'ok', 2200);
+    showToast(t('toastAddedPrefix') + cart.length + t('toastAddedSuffix'), 'ok', 2200);
   }
 
   /* ---------- order text + copy ---------- */
   function buildOrderText(items){
     var lines = [];
+    if (lang === 'en') {
+      lines.push('🛍️ K-Hangul 3D Keyring Order');
+      lines.push('Total: ' + items.length + (items.length === 1 ? ' item' : ' items'));
+      lines.push('');
+      items.forEach(function(it, i){
+        var font = getFont(it.fontId);
+        var preset = getPreset(it.presetId);
+        lines.push((i + 1) + '. ' + (it.name || '(no name)') + (it.heart ? ' ♥' : ''));
+        if (it.bottom) lines.push('   · Bottom line: ' + it.bottom);
+        lines.push('   · Style: ' + (it.style === 'one' ? '1-Color Unified' : '2-Color Outline (Base + Text)'));
+        lines.push('   · Font: ' + fontLabel(font));
+        lines.push('   · Colors: ' + colorText(it.style, preset));
+        lines.push('   · Hole: ' + it.hole + 'mm');
+        lines.push('');
+      });
+      lines.push('Please confirm my order. Thank you!');
+      return lines.join('\n');
+    }
     lines.push('🛍️ K-한글 3D 키링 주문');
     lines.push('총 ' + items.length + '개');
     lines.push('');
@@ -763,7 +907,7 @@
       lines.push((i + 1) + '. ' + (it.name || '(이름 없음)') + (it.heart ? ' ♥' : ''));
       if (it.bottom) lines.push('   · 아래 문구: ' + it.bottom);
       lines.push('   · 스타일: ' + (it.style === 'one' ? '단색 글자일체형' : '2색 윤곽형 (바탕판+글자)'));
-      lines.push('   · 글씨체: ' + font.label);
+      lines.push('   · 글씨체: ' + fontLabel(font));
       lines.push('   · 색상: ' + colorText(it.style, preset));
       lines.push('   · 고리 구멍: ' + it.hole + 'mm');
       lines.push('');
@@ -777,26 +921,29 @@
     var items = usingFallbackItem ? [currentItem()] : cart.slice();
 
     if (usingFallbackItem && !items[0].name) {
-      showToast('이름(문구)을 먼저 입력해 주세요.');
+      showToast(t('toastNeedName'));
       nameInput.focus();
       return;
     }
 
+    lastOrderItems = items;
     var text = buildOrderText(items);
     orderTextEl.value = text;
     fallbackEl.classList.add('show');
 
     var done = function(ok){
       if (ok) {
-        copyHint.textContent = '복사 완료! 카카오톡에 붙여넣어 보내주세요. 아래에서 내용도 확인할 수 있어요.';
+        copyHintState = 'done';
+        applyCopyHint();
         if (usingFallbackItem) {
-          showToast('목록이 비어 있어 지금 디자인 1개로 주문 내용을 복사했어요!', 'ok', 3200);
+          showToast(t('toastCopiedEmpty'), 'ok', 3200);
         } else {
-          showToast('주문 내용 ' + items.length + '개를 복사했어요! 카카오톡에 붙여넣어 보내주세요.', 'ok', 3200);
+          showToast(t('toastCopiedPrefix') + items.length + t('toastCopiedSuffix'), 'ok', 3200);
         }
       } else {
-        copyHint.textContent = '자동 복사가 제한됐어요. 아래 상자를 길게 눌러 전체 선택 후 복사해 주세요.';
-        showToast('자동 복사가 안 되면 아래 상자를 길게 눌러 복사해 주세요.', '', 3500);
+        copyHintState = 'fail';
+        applyCopyHint();
+        showToast(t('toastCopyFail'), '', 3500);
         try { orderTextEl.focus(); orderTextEl.select(); } catch (e) {}
       }
       try { fallbackEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
@@ -847,7 +994,7 @@
       orderTextEl.select();
       orderTextEl.setSelectionRange(0, orderTextEl.value.length);
     } catch (e) {}
-    showToast('전체 선택했어요. 복사해 주세요.', 'ok', 1800);
+    showToast(t('toastSelectAll'), 'ok', 1800);
   });
   orderTextEl.addEventListener('click', function(){
     try { orderTextEl.select(); } catch (e) {}
@@ -857,7 +1004,7 @@
     if (!cart.length) return;
     if (!clearArmed) {
       clearArmed = true;
-      clearBtn.textContent = '정말 비울까요?';
+      clearBtn.textContent = t('clearArmed');
       clearBtn.style.color = 'var(--accent)';
       clearTimer = setTimeout(resetClearBtn, 3000);
       return;
@@ -866,7 +1013,7 @@
     saveCart();
     renderCart();
     fallbackEl.classList.remove('show');
-    showToast('주문 목록을 비웠어요.', 'ok', 1800);
+    showToast(t('toastCleared'), 'ok', 1800);
   });
 
   $('stickyBtn').addEventListener('click', function(){
@@ -874,13 +1021,51 @@
     catch (e) { $('orderCard').scrollIntoView(); }
   });
 
+  /* ---------- language ---------- */
+  var copyHintState = 'default';
+  var lastOrderItems = null;
+  function applyCopyHint(){
+    copyHint.textContent = t(copyHintState === 'done' ? 'copyDone' : copyHintState === 'fail' ? 'copyFail' : 'copyHintDefault');
+  }
+  function applyLanguage(){
+    document.documentElement.lang = lang;
+    document.title = t('docTitle');
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i=0;i<nodes.length;i++) nodes[i].textContent = t(nodes[i].getAttribute('data-i18n'));
+    var htmls = document.querySelectorAll('[data-i18n-html]');
+    for (var j=0;j<htmls.length;j++) htmls[j].innerHTML = t(htmls[j].getAttribute('data-i18n-html'));
+    var phs = document.querySelectorAll('[data-i18n-placeholder]');
+    for (var k=0;k<phs.length;k++) phs[k].setAttribute('placeholder', t(phs[k].getAttribute('data-i18n-placeholder')));
+    var arias = document.querySelectorAll('[data-i18n-aria-label]');
+    for (var m=0;m<arias.length;m++) arias[m].setAttribute('aria-label', t(arias[m].getAttribute('data-i18n-aria-label')));
+    var lbtns = document.querySelectorAll('.lang-btn');
+    for (var n=0;n<lbtns.length;n++){
+      var on = lbtns[n].dataset.lang === lang;
+      lbtns[n].classList.toggle('active', on);
+      lbtns[n].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    updateControlLabels();
+    applyCopyHint();
+    if (fallbackEl.classList.contains('show') && lastOrderItems) orderTextEl.value = buildOrderText(lastOrderItems);
+    syncButtons();
+    updatePreview();
+    renderCart();
+  }
+  function setLang(next){
+    lang = next === 'en' ? 'en' : 'ko';
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+    applyLanguage();
+  }
+  var langBtns = document.querySelectorAll('.lang-btn');
+  for (var lb=0; lb<langBtns.length; lb++){
+    (function(btn){ btn.addEventListener('click', function(){ if (btn.dataset.lang !== lang) setLang(btn.dataset.lang); }); })(langBtns[lb]);
+  }
+
   /* ---------- init ---------- */
   loadCart();
   buildFontChips();
   buildPresets();
-  syncButtons();
-  updatePreview();
-  renderCart();
+  applyLanguage();
 })();
 </script>
 </body>
