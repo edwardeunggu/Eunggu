@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>K-한글 3D 키링 주문 스튜디오</title>
-<meta name="description" content="이름·글씨체·색상을 고르고 실시간 미리보기로 확인한 뒤, 주문 내용을 복사해 카카오톡으로 보내는 한글 3D 키링 주문 페이지">
+<title>K-한글 3D 굿즈 스튜디오</title>
+<meta name="description" content="이름 열쇠고리 · 냉장고 자석 · 가방택 · 탁상 명패를 글씨체와 색상, 실시간 미리보기로 디자인하고 주문 내용을 복사해 카카오톡으로 보내는 한글 3D 굿즈 주문 페이지">
 <meta name="theme-color" content="#FAF7F2">
-<meta property="og:title" content="K-한글 3D 키링 주문 스튜디오">
-<meta property="og:description" content="나만의 한글 이름 키링을 디자인하고 카카오톡으로 주문해 보세요!">
+<meta property="og:title" content="K-한글 3D 굿즈 스튜디오">
+<meta property="og:description" content="나만의 한글 이름 열쇠고리, 자석, 가방택, 탁상 명패를 디자인하고 카카오톡으로 주문해 보세요!">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%91%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%8D%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <style>
   @font-face{font-family:'Gaegu';src:url('fonts/Gaegu-Bold.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap;}
   @font-face{font-family:'Jua';src:url('fonts/Jua-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap;}
@@ -72,6 +72,19 @@
   .card h2{margin:0 0 12px;font-family:'Jua',sans-serif;font-weight:400;font-size:20px;
     display:flex;align-items:center;gap:8px;line-height:1.2;}
 
+  /* ---------- Product tabs ---------- */
+  .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;background:var(--surface-2);
+    border:1px solid var(--border);border-radius:16px;padding:4px;margin-bottom:14px;}
+  .tab{border:0;background:transparent;color:var(--muted);border-radius:12px;padding:8px 3px;cursor:pointer;
+    font-size:13px;font-weight:800;line-height:1.2;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:2px;min-height:56px;transition:.15s;min-width:0;}
+  .tab .tab-ico{font-size:21px;line-height:1.1;}
+  .tab .tab-txt{font-size:12px;letter-spacing:-.01em;text-align:center;word-break:keep-all;}
+  .tab:hover{color:var(--ink);}
+  .tab.active{background:var(--ink);color:#fff;box-shadow:0 2px 6px rgba(28,34,46,.25);}
+  .tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .panel[hidden]{display:none;}
+
   /* ---------- Preview stage ---------- */
   .stage{position:relative;border:1px dashed var(--border);border-radius:16px;
     padding:36px 14px 42px;min-height:216px;display:flex;align-items:center;justify-content:center;
@@ -83,6 +96,7 @@
   .hole-tag{position:absolute;right:10px;bottom:10px;font-size:11px;font-weight:700;color:var(--muted);
     background:rgba(255,255,255,.82);border:1px solid var(--border);padding:3px 9px;border-radius:999px;z-index:2;}
 
+  /* Keyring */
   .keyring{display:inline-flex;align-items:center;max-width:100%;transition:filter .18s ease;}
   .keyring.two{background:var(--base,#F3EADB);gap:7px;padding:5px 11px 6px 8px;border-radius:14px;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 0 var(--base-dark,#c8bfae),0 14px 20px rgba(20,24,34,.20);}
@@ -115,6 +129,51 @@
   .heart{display:inline-block;width:.78em;height:.78em;margin-left:.08em;flex:0 0 auto;}
   .heart.off{display:none;}
   .heart path{fill:currentColor;}
+
+  /* Magnet / Bag tag */
+  .tag-preview{display:inline-flex;align-items:center;justify-content:center;position:relative;
+    padding:15px 28px 15px 26px;border-radius:19px;max-width:100%;
+    background:var(--base,#F3EADB);color:var(--letter,#1E293B);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 0 var(--base-dark,#c8bfae),0 15px 22px rgba(20,24,34,.20);}
+  .tag-preview.bag{padding:15px 26px 15px 14px;border-radius:15px;}
+  .tag-slot{display:none;width:11px;height:34px;border-radius:999px;flex:0 0 auto;margin-right:8px;
+    background:var(--hole-fill);box-shadow:inset 0 2px 4px rgba(0,0,0,.35),inset 0 -1px 1px rgba(255,255,255,.5);}
+  .tag-preview.bag .tag-slot{display:block;}
+  .tag-texts{display:inline-flex;align-items:center;justify-content:center;gap:3px;font-weight:400;line-height:1.05;
+    letter-spacing:.03em;white-space:nowrap;font-size:calc(clamp(30px,9vw,44px) * var(--scale,1));
+    text-shadow:0 1px 0 rgba(0,0,0,.20),0 2px 2px rgba(0,0,0,.12);}
+  .tag-heart{width:.76em;height:.76em;flex:0 0 auto;}
+  .tag-heart.off{display:none;}
+  .tag-heart path{fill:currentColor;}
+  .magnet-dot{position:absolute;top:-11px;right:-9px;width:30px;height:30px;border-radius:50%;
+    background:#fff;border:1px solid var(--border);box-shadow:0 3px 8px rgba(28,34,46,.18);
+    display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;}
+  .tag-preview.bag .magnet-dot{display:none;}
+
+  /* Desk plaque */
+  .plaque-preview{display:flex;align-items:flex-end;justify-content:center;max-width:100%;padding-top:6px;}
+  .plaque-heart{position:relative;width:min(270px,76vw);display:flex;flex-direction:column;align-items:center;padding-bottom:12px;}
+  .plaque-heart .heart-stand{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:46%;height:17px;
+    background:var(--base-dark,#c8bfae);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);
+    filter:drop-shadow(0 4px 3px rgba(20,24,34,.25));}
+  .plaque-heart svg.heart-svg{position:relative;z-index:1;display:block;width:100%;height:auto;
+    filter:drop-shadow(0 7px 0 var(--base-dark,#c8bfae)) drop-shadow(0 15px 12px rgba(0,0,0,.22));}
+  .plaque-heart svg.heart-svg path{fill:var(--base,#F3EADB);}
+  .heart-lines{position:absolute;z-index:2;left:50%;top:25%;transform:translateX(-50%);width:74%;
+    text-align:center;color:var(--letter,#1E293B);font-weight:400;line-height:1.3;
+    font-size:calc(clamp(11px,3.3vw,14.5px) * var(--hscale,1));
+    text-shadow:0 1px 1px rgba(0,0,0,.10);}
+  .heart-lines .hl{white-space:nowrap;}
+  .plaque-rect{display:flex;flex-direction:column;align-items:center;max-width:100%;}
+  .plaque-board{position:relative;max-width:100%;border-radius:16px;padding:17px 24px 19px;
+    background:var(--base,#F3EADB);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 7px 0 var(--base-dark,#c8bfae),0 15px 22px rgba(20,24,34,.20);}
+  .plaque-text{font-weight:400;line-height:1.12;white-space:nowrap;letter-spacing:.01em;color:var(--letter,#1E293B);
+    font-size:calc(clamp(26px,7.6vw,38px) * var(--scale,1));
+    text-shadow:0 1px 0 rgba(0,0,0,.18),0 2px 2px rgba(0,0,0,.10);}
+  .plaque-stand{margin-top:9px;width:74%;min-width:130px;height:19px;
+    background:var(--base-dark,#c8bfae);clip-path:polygon(10% 0,90% 0,100% 100%,0 100%);
+    filter:drop-shadow(0 4px 3px rgba(20,24,34,.25));}
 
   .spec-note{margin:0 0 14px;font-size:12px;color:var(--muted);text-align:center;line-height:1.5;}
 
@@ -157,6 +216,8 @@
   .chip:hover{border-color:#CFC6B6;}
   .chip.active{background:var(--ink);color:#fff;border-color:var(--ink);}
   .chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .hint-line{margin:0 0 8px;font-size:12.5px;color:var(--muted);font-weight:600;}
+  .hint-text{margin:0 0 12px;font-size:12px;color:var(--muted);line-height:1.55;}
 
   .presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
   @media (min-width:480px){ .presets{grid-template-columns:repeat(3,minmax(0,1fr));} }
@@ -170,6 +231,17 @@
   .pair i{display:block;width:16px;height:16px;border-radius:50%;border:1px solid rgba(28,34,46,.22);}
   .pair i + i{margin-left:-5px;}
   .preset .pname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+  .plaque-presets{display:grid;grid-template-columns:1fr;gap:7px;}
+  @media (min-width:480px){ .plaque-presets{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  .plaque-preset{display:flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--surface-2);
+    border-radius:12px;padding:10px 11px;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;text-align:left;
+    line-height:1.3;transition:.15s;min-width:0;}
+  .plaque-preset .pp-emoji{font-size:19px;flex:0 0 auto;line-height:1;}
+  .plaque-preset .pp-text{word-break:keep-all;}
+  .plaque-preset:hover{border-color:#CFC6B6;}
+  .plaque-preset.active{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent);}
+  .plaque-preset:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 
   .seg-hole{margin-bottom:14px;}
   .seg-hole .seg-btn{flex-direction:row;gap:6px;min-height:40px;font-size:14px;}
@@ -213,6 +285,8 @@
     font-family:-apple-system,sans-serif;}
   .oi-name{word-break:break-all;}
   .oi-meta{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.45;word-break:break-word;}
+  .oi-cat{display:inline-block;font-size:11px;font-weight:800;color:var(--accent);background:var(--accent-soft);
+    border-radius:999px;padding:1px 8px;line-height:1.5;}
   .oi-actions{display:flex;flex-direction:column;gap:4px;flex:0 0 auto;}
   .icon-btn{border:1px solid var(--border);background:#fff;color:var(--muted);font-size:11.5px;font-weight:700;
     border-radius:8px;padding:4px 7px;cursor:pointer;line-height:1.2;}
@@ -261,14 +335,14 @@
   <header class="hero">
     <div class="hero-main">
       <div class="hero-top">
-        <span class="brand-tag" data-i18n="brandTag">🇰🇷 K-한글 3D 키링 스튜디오</span>
+        <span class="brand-tag" data-i18n="brandTag">🇰🇷 K-한글 3D 굿즈 스튜디오</span>
         <div class="lang-switch" role="group" aria-label="Language / 언어">
           <button class="lang-btn active" type="button" data-lang="ko" aria-pressed="true">한국어</button>
           <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
         </div>
       </div>
-      <h1 data-i18n="heroTitle">나만의 한글 이름 키링 만들기</h1>
-      <p class="sub" data-i18n-html="heroSub">이름·글씨체·색상을 고르면 실시간으로 미리보기! 마음에 드는 디자인을 담고 <b>주문 내용을 복사해 카카오톡</b>으로 보내주세요.</p>
+      <h1 data-i18n="heroTitle">나만의 한글 3D 굿즈 만들기</h1>
+      <p class="sub" data-i18n-html="heroSub">이름 열쇠고리 · 자석 · 가방택 · 탁상 명패를 골라 글씨체와 색상을 고르면 실시간 미리보기! 마음에 드는 디자인을 담고 <b>주문 내용을 복사해 카카오톡</b>으로 보내주세요.</p>
     </div>
     <ol class="steps-mini" aria-label="주문 순서" data-i18n-aria-label="stepsAria">
       <li><span class="num">1</span><span class="step-txt" data-i18n="step1">디자인</span></li>
@@ -279,66 +353,143 @@
 
   <div class="grid">
     <!-- ===== Left: Customizer ===== -->
-    <section class="card" aria-label="키링 디자인" data-i18n-aria-label="customizeAria">
+    <section class="card" aria-label="굿즈 디자인" data-i18n-aria-label="customizeAria">
+      <!-- Product category tabs -->
+      <div class="tabs" role="tablist" aria-label="제품 종류" data-i18n-aria-label="tabsAria">
+        <button class="tab active" type="button" role="tab" id="tabKeyring" data-tab="keyring" aria-selected="true" aria-controls="panelKeyring">
+          <span class="tab-ico">🔑</span><span class="tab-txt" data-i18n="tabKeyring">이름 열쇠고리</span>
+        </button>
+        <button class="tab" type="button" role="tab" id="tabMagnet" data-tab="magnet" aria-selected="false" aria-controls="panelMagnet">
+          <span class="tab-ico">🧲</span><span class="tab-txt" data-i18n="tabMagnet">자석 · 가방택</span>
+        </button>
+        <button class="tab" type="button" role="tab" id="tabPlaque" data-tab="plaque" aria-selected="false" aria-controls="panelPlaque">
+          <span class="tab-ico">✨</span><span class="tab-txt" data-i18n="tabPlaque">탁상 명패</span>
+        </button>
+      </div>
+
       <h2 data-i18n="previewTitle">✨ 실시간 미리보기</h2>
 
+      <!-- Shared preview stage -->
       <div class="stage">
         <div class="stage-inner">
+          <!-- Tab 1: Keyring preview -->
           <div class="keyring two" id="keyring">
             <div class="ring"><span class="hole" id="hole"></span></div>
             <div class="frame">
               <div class="texts" id="texts">
                 <div class="line top" id="lineTop">
-                  <span id="topText">김향숙</span>
+                  <span id="topText">김하늘</span>
                   <svg class="heart off" id="heartIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
                 </div>
                 <div class="line bottom" id="lineBottom" style="display:none"><span id="lineBottomText"></span></div>
               </div>
             </div>
           </div>
+
+          <!-- Tab 2: Magnet / Bag tag preview -->
+          <div class="tag-preview" id="tagPreview" style="display:none">
+            <span class="tag-slot" id="tagSlot"></span>
+            <div class="tag-texts" id="tagTexts">
+              <span id="tagText">김하늘</span>
+              <svg class="tag-heart off" id="tagHeart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <span class="magnet-dot" aria-hidden="true">🧲</span>
+          </div>
+
+          <!-- Tab 3: Desk plaque preview -->
+          <div class="plaque-preview" id="plaquePreview" style="display:none">
+            <div class="plaque-heart" id="plaqueHeart">
+              <div class="heart-stand"></div>
+              <svg class="heart-svg" viewBox="0 0 200 186" aria-hidden="true"><path d="M100 180 C92 172 10 122 10 62 C10 30 34 10 62 10 C80 10 94 20 100 36 C106 20 120 10 138 10 C166 10 190 30 190 62 C190 122 108 172 100 180 Z"/></svg>
+              <div class="heart-lines" id="heartLines"></div>
+            </div>
+            <div class="plaque-rect" id="plaqueRect" style="display:none">
+              <div class="plaque-board"><div class="plaque-text" id="plaqueText"></div></div>
+              <div class="plaque-stand"></div>
+            </div>
+          </div>
         </div>
         <span class="hole-tag" id="holeTag">고리 구멍 2.8mm</span>
       </div>
-      <p class="spec-note" id="specNote">2색 윤곽형 · 주아체 (Jua) · 크림/네이비 · 구멍 2.8mm · 소형 약 51×20mm</p>
+      <p class="spec-note" id="specNote"></p>
 
-      <!-- Style -->
-      <div class="seg" role="group" aria-label="스타일" data-i18n-aria-label="styleAria">
-        <button class="seg-btn active" id="styleTwo" type="button" aria-pressed="true"><span data-i18n="styleTwoBtn">🎨 2색 윤곽형</span><small data-i18n="styleTwoSub">(바탕판+글자)</small></button>
-        <button class="seg-btn" id="styleOne" type="button" aria-pressed="false"><span data-i18n="styleOneBtn">⚡ 단색 글자일체형</span><small data-i18n="styleOneSub">(한 가지 색)</small></button>
-      </div>
-
-      <!-- Top line -->
-      <div class="field">
-        <div class="label-row">
-          <label class="fld-label" for="nameInput"><span data-i18n="nameLabel">이름 / 문구</span> <span class="tag req" data-i18n="nameTag">윗줄</span></label>
-          <label class="heart-toggle" for="heartToggle">
-            <input type="checkbox" id="heartToggle">
-            <span class="heart-pill" data-i18n="heartLabel">♥ 하트 넣기</span>
-          </label>
+      <!-- ===== Panel 1: Keyring ===== -->
+      <div class="panel" id="panelKeyring" role="tabpanel" aria-labelledby="tabKeyring">
+        <!-- Style -->
+        <div class="seg" role="group" aria-label="스타일" data-i18n-aria-label="styleAria">
+          <button class="seg-btn active" id="styleTwo" type="button" aria-pressed="true"><span data-i18n="styleTwoBtn">🎨 2색 윤곽형</span><small data-i18n="styleTwoSub">(바탕판+글자)</small></button>
+          <button class="seg-btn" id="styleOne" type="button" aria-pressed="false"><span data-i18n="styleOneBtn">⚡ 단색 글자일체형</span><small data-i18n="styleOneSub">(한 가지 색)</small></button>
         </div>
-        <input type="text" id="nameInput" value="김향숙" placeholder="예: 이예람" data-i18n-placeholder="namePlaceholder" maxlength="14" autocomplete="off" autocapitalize="off" spellcheck="false">
+
+        <!-- Top line -->
+        <div class="field">
+          <div class="label-row">
+            <label class="fld-label" for="nameInput"><span data-i18n="nameLabel">이름 / 문구</span> <span class="tag req" data-i18n="nameTag">윗줄</span></label>
+            <label class="heart-toggle" for="heartToggle">
+              <input type="checkbox" id="heartToggle">
+              <span class="heart-pill" data-i18n="heartLabel">♥ 하트 넣기</span>
+            </label>
+          </div>
+          <input type="text" id="nameInput" value="김하늘" placeholder="예: 김하늘" data-i18n-placeholder="namePlaceholder" maxlength="14" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </div>
+
+        <!-- Bottom line -->
+        <div class="field">
+          <label class="fld-label" for="bottomInput"><span data-i18n="bottomLabel">아래 문구</span> <span class="tag" data-i18n="bottomTag">선택</span></label>
+          <input type="text" id="bottomInput" value="" placeholder="예: 714-000-0000 (비우면 1줄)" data-i18n-placeholder="bottomPlaceholder" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </div>
       </div>
 
-      <!-- Bottom line -->
-      <div class="field">
-        <label class="fld-label" for="bottomInput"><span data-i18n="bottomLabel">아래 문구</span> <span class="tag" data-i18n="bottomTag">선택</span></label>
-        <input type="text" id="bottomInput" value="" placeholder="예: 714-476-7368 (비우면 1줄)" data-i18n-placeholder="bottomPlaceholder" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <!-- ===== Panel 2: Magnet / Bag tag ===== -->
+      <div class="panel" id="panelMagnet" role="tabpanel" aria-labelledby="tabMagnet" hidden>
+        <div class="seg" role="group" aria-label="자석 / 가방택 종류" data-i18n-aria-label="tagTypeAria">
+          <button class="seg-btn active" id="tagMagnet" type="button" aria-pressed="true"><span data-i18n="magnetBtn">🧲 냉장고 자석</span><small data-i18n="magnetSub">(자석 매립 · 구멍 없음)</small></button>
+          <button class="seg-btn" id="tagBag" type="button" aria-pressed="false"><span data-i18n="bagBtn">🎒 가방택</span><small data-i18n="bagSub">(4.0mm 스트랩 홀)</small></button>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label class="fld-label" for="tagInput"><span data-i18n="tagTextLabel">문구 / 이름</span> <span class="tag req" data-i18n="tagTextTag">필수</span></label>
+            <label class="heart-toggle" for="tagHeartToggle">
+              <input type="checkbox" id="tagHeartToggle">
+              <span class="heart-pill" data-i18n="heartLabel">♥ 하트 넣기</span>
+            </label>
+          </div>
+          <input type="text" id="tagInput" value="김하늘" placeholder="예: 김하늘" data-i18n-placeholder="tagPlaceholder" maxlength="14" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </div>
+
+        <p class="hint-line" data-i18n="tagQuickLabel">인기 문구 빠르게 넣기</p>
+        <div class="chips" id="tagQuickChips" style="margin-bottom:14px"></div>
       </div>
 
-      <!-- Font -->
+      <!-- ===== Panel 3: Desk plaque ===== -->
+      <div class="panel" id="panelPlaque" role="tabpanel" aria-labelledby="tabPlaque" hidden>
+        <div class="group">
+          <span class="fld-label" data-i18n="plaquePresetLabel">바로 고르는 명패 문구</span>
+          <div class="plaque-presets" id="plaquePresets"></div>
+        </div>
+
+        <div class="field">
+          <label class="fld-label" for="plaqueInput"><span data-i18n="plaqueCustomLabel">직접 문구 입력</span> <span class="tag" data-i18n="plaqueCustomTag">직접 입력</span></label>
+          <input type="text" id="plaqueInput" value="" placeholder="예: 우리 가족 최고!" data-i18n-placeholder="plaquePlaceholder" maxlength="28" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </div>
+        <p class="hint-text" data-i18n="plaqueHint">💖 하트 명패는 고린도전서 13장 문구가 하트 모양 워드아트로 들어가고, 직접 입력한 문구는 받침대가 있는 탁상 명패로 만들어져요.</p>
+      </div>
+
+      <!-- Shared: Font -->
       <div class="group">
         <span class="fld-label" data-i18n="fontLabel">글씨체 (폰트)</span>
         <div class="chips" id="fontChips"></div>
       </div>
 
-      <!-- Colors -->
+      <!-- Shared: Colors -->
       <div class="group">
         <span class="fld-label" data-i18n="colorLabel">색상 (바탕 / 글자)</span>
         <div class="presets" id="colorPresets"></div>
       </div>
 
-      <!-- Hole -->
-      <div class="group">
+      <!-- Keyring only: Hole -->
+      <div class="group" id="holeGroup">
         <span class="fld-label" data-i18n="holeLabel">고리 구멍 크기</span>
         <div class="seg seg-hole" id="holeBtns" role="group" aria-label="고리 구멍 크기" data-i18n-aria-label="holeAria">
           <button class="seg-btn active" type="button" data-hole="2.8" aria-pressed="true">2.8mm <small data-i18n="hole28Sub">(기본)</small></button>
@@ -347,7 +498,7 @@
       </div>
 
       <button class="btn btn-add" id="addBtn" type="button" data-i18n="addBtn">+ 주문 목록에 담기</button>
-      <p class="add-hint" data-i18n="addHint">이름이 다른 키링을 여러 개 담아 한 번에 주문할 수 있어요.</p>
+      <p class="add-hint" data-i18n="addHint">열쇠고리·자석·가방택·명패를 종류 상관없이 한 목록에 담아 한 번에 주문할 수 있어요.</p>
       <div class="toast" id="addToast" role="status" aria-live="polite"></div>
     </section>
 
@@ -373,8 +524,8 @@
       <section class="card" aria-label="주문 방법" data-i18n-aria-label="howtoAria">
         <h2 data-i18n="howtoTitle">📌 주문 방법</h2>
         <ol class="howto">
-          <li><span class="step-n">1</span><div><b data-i18n="howto1T">디자인 고르기</b><span data-i18n="howto1B">이름·아래 문구·글씨체·색상·고리 구멍 크기를 고르고 미리보기로 확인해요.</span></div></li>
-          <li><span class="step-n">2</span><div><b data-i18n="howto2T">목록에 담기</b><span data-i18n="howto2B">‘+ 주문 목록에 담기’로 원하는 키링을 모두 담아요.</span></div></li>
+          <li><span class="step-n">1</span><div><b data-i18n="howto1T">디자인 고르기</b><span data-i18n="howto1B">탭에서 열쇠고리·자석·가방택·탁상 명패를 고르고 문구·글씨체·색상을 선택해 미리보기로 확인해요.</span></div></li>
+          <li><span class="step-n">2</span><div><b data-i18n="howto2T">목록에 담기</b><span data-i18n="howto2B">‘+ 주문 목록에 담기’로 원하는 굿즈를 모두 담아요.</span></div></li>
           <li><span class="step-n">3</span><div><b data-i18n="howto3T">카톡으로 보내기</b><span data-i18n="howto3B">‘📋 주문 내용 복사하기’를 누른 뒤 카카오톡에 붙여넣어 보내요.</span></div></li>
         </ol>
       </section>
@@ -382,17 +533,18 @@
       <section class="card" aria-label="제작 안내" data-i18n-aria-label="infoAria">
         <h2 data-i18n="infoTitle">ℹ️ 제작 안내</h2>
         <ul class="info-list">
-          <li><b data-i18n="info1T">2색 윤곽형</b> — <span data-i18n="info1B">바탕판 위에 글자를 얹은 2색 키링</span></li>
-          <li><b data-i18n="info2T">단색 글자일체형</b> — <span data-i18n="info2B">한 가지 색, 글자 뒤 상·하단 연결바와 고리로 이어 붙인 키링</span></li>
-          <li><b data-i18n="info3T">크기</b> — <span data-i18n="info3B">소형 약 51×20mm · 고리 구멍 2.8mm / 3.0mm</span></li>
-          <li><b data-i18n="info4T">재질</b> — <span data-i18n="info4B">PLA 3D 프린팅 맞춤 제작</span></li>
+          <li><b data-i18n="info1T">🔑 이름 열쇠고리</b> — <span data-i18n="info1B">2색 윤곽형(바탕판+글자) 또는 단색 글자일체형 · 소형 약 51×20mm · 고리 구멍 2.8mm / 3.0mm</span></li>
+          <li><b data-i18n="info2T">🧲 냉장고 자석</b> — <span data-i18n="info2B">둥근 모서리 배지 모양, 뒷면에 네오디뮴 자석 매립 · 키링 구멍 없음 · 약 65×26mm</span></li>
+          <li><b data-i18n="info3T">🎒 가방택</b> — <span data-i18n="info3B">튼튼한 4.0mm 스트랩 홀 · 약 78×30mm · 가방·태권도장·텀블러 태그로 인기</span></li>
+          <li><b data-i18n="info4T">✨ 탁상 명패</b> — <span data-i18n="info4B">고린도전서 13장 하트 워드아트 또는 직접 입력 문구 · 받침대 포함</span></li>
+          <li><b data-i18n="info5T">재질</b> — <span data-i18n="info5B">PLA 3D 프린팅 맞춤 제작</span></li>
         </ul>
         <p class="muted-note" data-i18n="mutedNote">제작 기간·가격·전달 방법은 카카오톡에서 주문 내용을 확인한 뒤 안내드려요.</p>
       </section>
     </div>
   </div>
 
-  <p class="footer-note" data-i18n="footerNote">K-한글 3D 키링 스튜디오 · 주문은 카카오톡으로 보내주세요 💌</p>
+  <p class="footer-note" data-i18n="footerNote">K-한글 3D 굿즈 스튜디오 · 주문은 카카오톡으로 보내주세요 💌</p>
 </div>
 
 <!-- Mobile sticky bar -->
@@ -421,20 +573,54 @@
     { id:'navy-white', ko:'네이비/화이트', en:'Navy / White', base:{ ko:'네이비', en:'Navy', hex:'#1E293B' }, letter:{ ko:'화이트', en:'White', hex:'#FFFFFF' } }
   ];
 
+  var PLAQUE_PRESETS = [
+    { id:'love13', emoji:'💖', shape:'heart',
+      ko:'고린도전서 13장 하트 명패', en:'1 Corinthians 13 Heart Plaque',
+      text:'사랑은 오래 참고...', textEn:'Love is patient...',
+      lines:{
+        ko:['사랑은 오래 참고','사랑은 온유하며','시기하지 아니하며','자랑하지 아니하며','교만하지 아니하며'],
+        en:['Love is patient,','love is kind.','It does not envy,','it does not boast,','it is not proud.']
+      } },
+    { id:'godislove', emoji:'📖', shape:'rect',
+      ko:'"하나님은 사랑이시라!"', en:'"God is love!"',
+      text:'하나님은 사랑이시라!', textEn:'God is love!' },
+    { id:'welldone', emoji:'🌟', shape:'rect',
+      ko:'"올해도 정말 잘 해냈어요!"', en:'"You did so well this year!"',
+      text:'올해도 정말 잘 해냈어요!', textEn:'You did so well this year!' },
+    { id:'thanks', emoji:'🙏', shape:'rect',
+      ko:'"감사합니다. 따뜻했습니다."', en:'"Thank you. It warmed my heart."',
+      text:'감사합니다. 따뜻했습니다.', textEn:'Thank you. It warmed my heart.' }
+  ];
+
+  var TAG_QUICK = [
+    { ko:'화이팅!', en:'Fighting!' },
+    { ko:'사랑해', en:'Love you' },
+    { ko:'대한민국', en:'Korea' },
+    { ko:'대박!', en:'Awesome!' },
+    { ko:'축하해!', en:'Congrats!' },
+    { ko:'김하늘', en:'Haneul Kim' }
+  ];
+
   var I18N = {
     ko: {
-      docTitle: 'K-한글 3D 키링 주문 스튜디오',
-      brandTag: '🇰🇷 K-한글 3D 키링 스튜디오',
-      heroTitle: '나만의 한글 이름 키링 만들기',
-      heroSub: '이름·글씨체·색상을 고르면 실시간으로 미리보기! 마음에 드는 디자인을 담고 <b>주문 내용을 복사해 카카오톡</b>으로 보내주세요.',
+      docTitle: 'K-한글 3D 굿즈 스튜디오',
+      brandTag: '🇰🇷 K-한글 3D 굿즈 스튜디오',
+      heroTitle: '나만의 한글 3D 굿즈 만들기',
+      heroSub: '이름 열쇠고리 · 자석 · 가방택 · 탁상 명패를 골라 글씨체와 색상을 고르면 실시간 미리보기! 마음에 드는 디자인을 담고 <b>주문 내용을 복사해 카카오톡</b>으로 보내주세요.',
       stepsAria: '주문 순서', step1: '디자인', step2: '목록에 담기', step3: '복사 → 카톡',
-      customizeAria: '키링 디자인', previewTitle: '✨ 실시간 미리보기',
+      customizeAria: '굿즈 디자인', tabsAria: '제품 종류',
+      tabKeyring: '이름 열쇠고리', tabMagnet: '자석 · 가방택', tabPlaque: '탁상 명패',
+      previewTitle: '✨ 실시간 미리보기',
       styleAria: '스타일', styleTwoBtn: '🎨 2색 윤곽형', styleTwoSub: '(바탕판+글자)', styleOneBtn: '⚡ 단색 글자일체형', styleOneSub: '(한 가지 색)',
-      nameLabel: '이름 / 문구', nameTag: '윗줄', heartLabel: '♥ 하트 넣기', namePlaceholder: '예: 이예람',
-      bottomLabel: '아래 문구', bottomTag: '선택', bottomPlaceholder: '예: 714-476-7368 (비우면 1줄)',
+      nameLabel: '이름 / 문구', nameTag: '윗줄', heartLabel: '♥ 하트 넣기', namePlaceholder: '예: 김하늘',
+      bottomLabel: '아래 문구', bottomTag: '선택', bottomPlaceholder: '예: 714-000-0000 (비우면 1줄)',
+      tagTypeAria: '자석 / 가방택 종류', magnetBtn: '🧲 냉장고 자석', magnetSub: '(자석 매립 · 구멍 없음)', bagBtn: '🎒 가방택', bagSub: '(4.0mm 스트랩 홀)',
+      tagTextLabel: '문구 / 이름', tagTextTag: '필수', tagPlaceholder: '예: 김하늘', tagQuickLabel: '인기 문구 빠르게 넣기',
+      plaquePresetLabel: '바로 고르는 명패 문구', plaqueCustomLabel: '직접 문구 입력', plaqueCustomTag: '직접 입력', plaquePlaceholder: '예: 우리 가족 최고!',
+      plaqueHint: '💖 하트 명패는 고린도전서 13장 문구가 하트 모양 워드아트로 들어가고, 직접 입력한 문구는 받침대가 있는 탁상 명패로 만들어져요.',
       fontLabel: '글씨체 (폰트)', colorLabel: '색상 (바탕 / 글자)',
       holeLabel: '고리 구멍 크기', holeAria: '고리 구멍 크기', hole28Sub: '(기본)',
-      addBtn: '+ 주문 목록에 담기', addHint: '이름이 다른 키링을 여러 개 담아 한 번에 주문할 수 있어요.',
+      addBtn: '+ 주문 목록에 담기', addHint: '열쇠고리·자석·가방택·명패를 종류 상관없이 한 목록에 담아 한 번에 주문할 수 있어요.',
       orderCardAria: '주문 목록', orderTitle: '🧾 주문 목록', clearBtn: '목록 비우기', clearArmed: '정말 비울까요?',
       copyBtn: '📋 주문 내용 복사하기', copyHintDefault: '누르면 주문 내용이 복사되고, 아래에 전체 내용이 표시돼요.',
       copyDone: '복사 완료! 카카오톡에 붙여넣어 보내주세요. 아래에서 내용도 확인할 수 있어요.',
@@ -442,42 +628,65 @@
       fallbackLabel: '주문 내용 — 자동 복사가 안 되면 길게 눌러 전체 선택 후 복사하세요',
       selectAllBtn: '텍스트 전체 선택',
       howtoAria: '주문 방법', howtoTitle: '📌 주문 방법',
-      howto1T: '디자인 고르기', howto1B: '이름·아래 문구·글씨체·색상·고리 구멍 크기를 고르고 미리보기로 확인해요.',
-      howto2T: '목록에 담기', howto2B: '‘+ 주문 목록에 담기’로 원하는 키링을 모두 담아요.',
+      howto1T: '디자인 고르기', howto1B: '탭에서 열쇠고리·자석·가방택·탁상 명패를 고르고 문구·글씨체·색상을 선택해 미리보기로 확인해요.',
+      howto2T: '목록에 담기', howto2B: '‘+ 주문 목록에 담기’로 원하는 굿즈를 모두 담아요.',
       howto3T: '카톡으로 보내기', howto3B: '‘📋 주문 내용 복사하기’를 누른 뒤 카카오톡에 붙여넣어 보내요.',
       infoAria: '제작 안내', infoTitle: 'ℹ️ 제작 안내',
-      info1T: '2색 윤곽형', info1B: '바탕판 위에 글자를 얹은 2색 키링',
-      info2T: '단색 글자일체형', info2B: '한 가지 색, 글자 뒤 상·하단 연결바와 고리로 이어 붙인 키링',
-      info3T: '크기', info3B: '소형 약 51×20mm · 고리 구멍 2.8mm / 3.0mm',
-      info4T: '재질', info4B: 'PLA 3D 프린팅 맞춤 제작',
+      info1T: '🔑 이름 열쇠고리', info1B: '2색 윤곽형(바탕판+글자) 또는 단색 글자일체형 · 소형 약 51×20mm · 고리 구멍 2.8mm / 3.0mm',
+      info2T: '🧲 냉장고 자석', info2B: '둥근 모서리 배지 모양, 뒷면에 네오디뮴 자석 매립 · 키링 구멍 없음 · 약 65×26mm',
+      info3T: '🎒 가방택', info3B: '튼튼한 4.0mm 스트랩 홀 · 약 78×30mm · 가방·태권도장·텀블러 태그로 인기',
+      info4T: '✨ 탁상 명패', info4B: '고린도전서 13장 하트 워드아트 또는 직접 입력 문구 · 받침대 포함',
+      info5T: '재질', info5B: 'PLA 3D 프린팅 맞춤 제작',
       mutedNote: '제작 기간·가격·전달 방법은 카카오톡에서 주문 내용을 확인한 뒤 안내드려요.',
-      footerNote: 'K-한글 3D 키링 스튜디오 · 주문은 카카오톡으로 보내주세요 💌', stickyBtn: '주문 내용 보기 ↓',
-      stickyPrefix: '🧾 주문 목록 ', stickySuffix: '개',
+      footerNote: 'K-한글 3D 굿즈 스튜디오 · 주문은 카카오톡으로 보내주세요 💌',
+      stickyBtn: '주문 내용 보기 ↓', stickyPrefix: '🧾 주문 목록 ', stickySuffix: '개',
       styleTwoName: '2색 윤곽형', styleOneName: '단색 글자일체형',
       holeTagPrefix: '고리 구멍 ', holeWord: '구멍', sizeNote: '소형 약 51×20mm',
-      nameFallback: '이름', singleSuffix: ' (단색)', bottomPrefix: '아래 문구: ',
+      nameFallback: '문구', singleSuffix: ' (단색)', bottomPrefix: '아래 문구: ',
       editTxt: '수정', editAriaSuffix: ' 수정', delAriaSuffix: ' 삭제',
-      emptyHtml: '아직 담긴 키링이 없어요.<br>위에서 디자인하고 <b>+ 주문 목록에 담기</b>를 눌러보세요.',
+      emptyHtml: '아직 담긴 굿즈가 없어요.<br>위에서 디자인하고 <b>+ 주문 목록에 담기</b>를 눌러보세요.',
       toastDeleted: '목록에서 삭제했어요.', toastLoaded: '디자인을 불러왔어요. 고친 뒤 다시 담아주세요!',
-      toastNeedName: '이름(문구)을 먼저 입력해 주세요.', toastAddedPrefix: '주문 목록에 담았어요! (총 ', toastAddedSuffix: '개)',
+      toastNeedName: '이름(문구)을 먼저 입력해 주세요.',
+      toastNeedText: '문구를 먼저 입력해 주세요.',
+      toastNeedPlaque: '명패에 넣을 문구를 먼저 입력해 주세요.',
+      toastAddedPrefix: '주문 목록에 담았어요! (총 ', toastAddedSuffix: '개)',
       toastSelectAll: '전체 선택했어요. 복사해 주세요.', toastCleared: '주문 목록을 비웠어요.',
       toastCopiedEmpty: '목록이 비어 있어 지금 디자인 1개로 주문 내용을 복사했어요!',
       toastCopiedPrefix: '주문 내용 ', toastCopiedSuffix: '개를 복사했어요! 카카오톡에 붙여넣어 보내주세요.',
-      toastCopyFail: '자동 복사가 안 되면 아래 상자를 길게 눌러 복사해 주세요.'
+      toastCopyFail: '자동 복사가 안 되면 아래 상자를 길게 눌러 복사해 주세요.',
+      catKeyring: '이름 열쇠고리', catMagnet: '냉장고 자석', catBag: '가방택', catPlaque: '탁상 명패',
+      tagMagnetTag: '🧲 자석 매립 · 구멍 없음', tagBagTag: '🎒 스트랩 홀 4.0mm',
+      plaqueHeartTag: '💖 하트 워드아트 + 받침대', plaqueRectTag: '✨ 탁상 명패 + 받침대',
+      magSizeNote: '약 65×26mm · 자석 매립', bagSizeNote: '약 78×30mm · 스트랩 홀 4.0mm',
+      plaqueHeartSpec: '하트 워드아트 + 받침대', plaqueRectSpec: '탁상 명패 + 받침대',
+      plaqueFallback: '문구를 입력해 주세요',
+      plaqueLove13Title: '고린도전서 13장 하트 명패',
+      orderHeading: '🛍️ K-한글 3D 굿즈 주문',
+      orderTotalPrefix: '총 ', orderTotalSuffix: '개',
+      orderFooter: '주문 내용 확인 부탁드립니다!',
+      lblPhrase: '문구', lblConfig: '구성', lblFont: '글씨체', lblColor: '색상', lblStyle: '스타일',
+      lblHole: '고리 구멍', lblBottom: '아래 문구', lblStrapHole: '스트랩 홀', lblBacking: '뒷면',
+      lblBackingMagnet: '네오디뮴 자석 매립 (구멍 없음)'
     },
     en: {
-      docTitle: 'K-Hangul 3D Keyring Order Studio',
-      brandTag: '🇰🇷 K-Hangul 3D Keyring Studio',
-      heroTitle: 'Design Your Own Hangul Name Keyring',
-      heroSub: 'Pick a name, font, and colors for a live preview! Add the designs you like, then <b>copy your order and send it on KakaoTalk</b>.',
+      docTitle: 'K-Hangul 3D Goods Studio',
+      brandTag: '🇰🇷 K-Hangul 3D Goods Studio',
+      heroTitle: 'Design Your Own Hangul 3D Goods',
+      heroSub: 'Pick a name keyring, fridge magnet, bag tag, or desk plaque — choose a font and colors for a live preview! Add the designs you like, then <b>copy your order and send it on KakaoTalk</b>.',
       stepsAria: 'Order steps', step1: 'Design', step2: 'Add to Order', step3: 'Copy → KakaoTalk',
-      customizeAria: 'Keyring design', previewTitle: '✨ Live Preview',
+      customizeAria: 'Goods design', tabsAria: 'Product type',
+      tabKeyring: 'Name Keyring', tabMagnet: 'Magnet · Bag Tag', tabPlaque: 'Desk Plaque',
+      previewTitle: '✨ Live Preview',
       styleAria: 'Style', styleTwoBtn: '🎨 2-Color Outline', styleTwoSub: '(Base + Text)', styleOneBtn: '⚡ 1-Color Unified', styleOneSub: '(Single color)',
-      nameLabel: 'Name / Text', nameTag: 'Top line', heartLabel: '♥ Add heart', namePlaceholder: 'e.g. 이예람',
-      bottomLabel: 'Bottom line', bottomTag: 'Optional', bottomPlaceholder: 'e.g. 714-476-7368 (blank = 1 line)',
+      nameLabel: 'Name / Text', nameTag: 'Top line', heartLabel: '♥ Add heart', namePlaceholder: 'e.g. Haneul Kim',
+      bottomLabel: 'Bottom line', bottomTag: 'Optional', bottomPlaceholder: 'e.g. 714-000-0000 (blank = 1 line)',
+      tagTypeAria: 'Magnet / bag tag type', magnetBtn: '🧲 Fridge Magnet', magnetSub: '(magnet backing · no hole)', bagBtn: '🎒 Bag Tag', bagSub: '(4.0mm strap hole)',
+      tagTextLabel: 'Text / Name', tagTextTag: 'Required', tagPlaceholder: 'e.g. Haneul Kim', tagQuickLabel: 'Quick phrases',
+      plaquePresetLabel: 'Quick plaque phrases', plaqueCustomLabel: 'Custom phrase', plaqueCustomTag: 'Custom', plaquePlaceholder: 'e.g. Our family is the best!',
+      plaqueHint: '💖 The heart plaque turns 1 Corinthians 13 into heart-shaped word-art. A custom phrase becomes a desk plaque with a stand.',
       fontLabel: 'Font', colorLabel: 'Colors (Base / Text)',
       holeLabel: 'Keyring hole size', holeAria: 'Keyring hole size', hole28Sub: '(Default)',
-      addBtn: '+ Add to Order', addHint: 'Add as many keyrings as you like and order them all at once.',
+      addBtn: '+ Add to Order', addHint: 'Mix keyrings, magnets, bag tags, and plaques in one order list.',
       orderCardAria: 'Order list', orderTitle: '🧾 Order List', clearBtn: 'Clear all', clearArmed: 'Really clear?',
       copyBtn: '📋 Copy Order for KakaoTalk / Text', copyHintDefault: 'Tap to copy your order — the full text also appears below.',
       copyDone: 'Copied! Paste it into KakaoTalk. You can check the text below too.',
@@ -485,32 +694,50 @@
       fallbackLabel: 'Order text — if auto-copy doesn\'t work, long-press, select all, and copy',
       selectAllBtn: 'Select All Text',
       howtoAria: 'How to order', howtoTitle: '📌 How to Order',
-      howto1T: 'Pick a design', howto1B: 'Choose the name, bottom line, font, colors, and hole size, then check the preview.',
-      howto2T: 'Add to your order', howto2B: 'Tap ‘+ Add to Order’ for every keyring you want.',
+      howto1T: 'Pick a design', howto1B: 'Choose a keyring, magnet, bag tag, or desk plaque in the tabs, then pick the text, font, and colors and check the preview.',
+      howto2T: 'Add to your order', howto2B: 'Tap ‘+ Add to Order’ for every item you want.',
       howto3T: 'Send on KakaoTalk', howto3B: 'Tap ‘📋 Copy Order for KakaoTalk / Text’, then paste it into KakaoTalk.',
       infoAria: 'Product details', infoTitle: 'ℹ️ Product Details',
-      info1T: '2-Color Outline', info1B: 'Two-color keyring with the text layered on a base plate',
-      info2T: '1-Color Unified', info2B: 'One color — letters joined by top and bottom bars and a ring',
-      info3T: 'Size', info3B: 'Small approx. 51×20mm · Hole 2.8mm / 3.0mm',
-      info4T: 'Material', info4B: 'Custom 3D-printed PLA',
+      info1T: '🔑 Name Keyring', info1B: '2-Color Outline (base plate + text) or 1-Color Unified · small approx. 51×20mm · hole 2.8mm / 3.0mm',
+      info2T: '🧲 Fridge Magnet', info2B: 'Clean rounded badge with an embedded neodymium magnet on the back · no keyring hole · approx. 65×26mm',
+      info3T: '🎒 Bag Tag', info3B: 'Sturdy 4.0mm strap hole · approx. 78×30mm · great for backpacks, Taekwondo bags, and tumblers',
+      info4T: '✨ Desk Plaque', info4B: '1 Corinthians 13 heart word-art or your own phrase · stand included',
+      info5T: 'Material', info5B: 'Custom 3D-printed PLA',
       mutedNote: 'Production time, pricing, and delivery details will be confirmed after we check your order on KakaoTalk.',
-      footerNote: 'K-Hangul 3D Keyring Studio · Please send orders via KakaoTalk 💌', stickyBtn: 'View Order ↓',
-      stickyPrefix: '🧾 Order list: ', stickySuffix: '',
+      footerNote: 'K-Hangul 3D Goods Studio · Please send orders via KakaoTalk 💌',
+      stickyBtn: 'View Order ↓', stickyPrefix: '🧾 Order list: ', stickySuffix: '',
       styleTwoName: '2-Color Outline', styleOneName: '1-Color Unified',
       holeTagPrefix: 'Hole ', holeWord: 'Hole', sizeNote: 'Small approx. 51×20mm',
-      nameFallback: 'Name', singleSuffix: ' (single color)', bottomPrefix: 'Bottom line: ',
+      nameFallback: 'Text', singleSuffix: ' (single color)', bottomPrefix: 'Bottom line: ',
       editTxt: 'Edit', editAriaSuffix: ' edit', delAriaSuffix: ' delete',
-      emptyHtml: 'No keyrings added yet.<br>Design one above and tap <b>+ Add to Order</b>.',
+      emptyHtml: 'No items added yet.<br>Design one above and tap <b>+ Add to Order</b>.',
       toastDeleted: 'Removed from your order.', toastLoaded: 'Design loaded — edit it and add it again!',
-      toastNeedName: 'Please enter a name or text first.', toastAddedPrefix: 'Added to your order! (', toastAddedSuffix: ' total)',
+      toastNeedName: 'Please enter a name or text first.',
+      toastNeedText: 'Please enter some text first.',
+      toastNeedPlaque: 'Please enter a phrase for the plaque first.',
+      toastAddedPrefix: 'Added to your order! (', toastAddedSuffix: ' total)',
       toastSelectAll: 'Selected all — please copy.', toastCleared: 'Order list cleared.',
       toastCopiedEmpty: 'Your list is empty, so the current design was copied as one item!',
       toastCopiedPrefix: 'Copied ', toastCopiedSuffix: ' item(s)! Paste into KakaoTalk.',
-      toastCopyFail: 'If auto-copy fails, long-press the box below to copy.'
+      toastCopyFail: 'If auto-copy fails, long-press the box below to copy.',
+      catKeyring: 'Name Keyring', catMagnet: 'Fridge Magnet', catBag: 'Bag Tag', catPlaque: 'Desk Plaque',
+      tagMagnetTag: '🧲 Magnet backing · no hole', tagBagTag: '🎒 Strap hole 4.0mm',
+      plaqueHeartTag: '💖 Heart word-art + stand', plaqueRectTag: '✨ Desk plaque + stand',
+      magSizeNote: 'approx. 65×26mm · magnet backing', bagSizeNote: 'approx. 78×30mm · 4.0mm strap hole',
+      plaqueHeartSpec: 'Heart word-art + stand', plaqueRectSpec: 'Desk plaque + stand',
+      plaqueFallback: 'Enter a phrase',
+      plaqueLove13Title: '1 Corinthians 13 Heart Plaque',
+      orderHeading: '🛍️ K-Hangul 3D Goods Order',
+      orderTotalPrefix: 'Total: ', orderTotalSuffix: ' item(s)',
+      orderFooter: 'Please confirm my order. Thank you!',
+      lblPhrase: 'Phrase', lblConfig: 'Type', lblFont: 'Font', lblColor: 'Colors', lblStyle: 'Style',
+      lblHole: 'Hole', lblBottom: 'Bottom line', lblStrapHole: 'Strap hole', lblBacking: 'Back',
+      lblBackingMagnet: 'Embedded neodymium magnet (no hole)'
     }
   };
 
-  var CART_KEY = 'k_hangul_keyring_cart_v1';
+  var CART_KEY = 'k_hangul_goods_cart_v2';
+  var OLD_CART_KEY = 'k_hangul_keyring_cart_v1';
   var LANG_KEY = 'k_hangul_keyring_lang_v1';
   var DEFAULT_FONT = 'Jua';
   var DEFAULT_PRESET = 'cream-navy';
@@ -523,21 +750,35 @@
   function presetName(p){ return lang === 'en' ? p.en : p.ko; }
   function colorName(c){ return lang === 'en' ? c.en : c.ko; }
 
+  function getPlaquePreset(id){
+    for (var i=0;i<PLAQUE_PRESETS.length;i++) if (PLAQUE_PRESETS[i].id === id) return PLAQUE_PRESETS[i];
+    return PLAQUE_PRESETS[0];
+  }
+  function plaquePresetText(p){ return lang === 'en' ? p.textEn : p.text; }
+  function plaquePresetTitle(p){ return lang === 'en' ? p.en : p.ko; }
+  function plaquePresetLines(p){
+    if (!p.lines) return [plaquePresetText(p)];
+    return lang === 'en' ? p.lines.en : p.lines.ko;
+  }
+
   var state = {
-    name: '김향숙',
-    bottom: '',
-    heart: false,
-    style: 'two',
+    tab: 'keyring',
     fontId: DEFAULT_FONT,
     presetId: DEFAULT_PRESET,
-    hole: '2.8'
+    keyring: { name: '김하늘', bottom: '', heart: false, style: 'two', hole: '2.8' },
+    tag: { mode: 'magnet', text: '김하늘', heart: false },
+    plaque: { presetId: 'love13', custom: '' }
   };
+  var lastPlaquePreset = 'love13';
   var cart = [];
 
   var $ = function(id){ return document.getElementById(id); };
   var nameInput = $('nameInput');
   var bottomInput = $('bottomInput');
   var heartToggle = $('heartToggle');
+  var tagInput = $('tagInput');
+  var tagHeartToggle = $('tagHeartToggle');
+  var plaqueInput = $('plaqueInput');
   var addToast = $('addToast');
   var orderListEl = $('orderList');
   var orderCountEl = $('orderCount');
@@ -591,29 +832,40 @@
     toastTimer = setTimeout(function(){ addToast.textContent = ''; }, ms || 2400);
   }
 
+  /* ---------- plaque content ---------- */
+  function plaqueContent(){
+    if (state.plaque.presetId === 'custom'){
+      var txt = state.plaque.custom.trim();
+      return { presetId:'custom', shape:'rect', text: txt || t('plaqueFallback'), lines:[], isPreset:false };
+    }
+    var p = getPlaquePreset(state.plaque.presetId);
+    var content = { presetId:p.id, shape:p.shape, text: plaquePresetText(p), lines:[], isPreset:true };
+    if (p.shape === 'heart') content.lines = plaquePresetLines(p);
+    return content;
+  }
+
   /* ---------- preview ---------- */
-  function updatePreview(){
-    var font = getFont(state.fontId);
-    var preset = getPreset(state.presetId);
+  function updateKeyringPreview(font, preset){
     var one = singleColorOf(preset);
     var kr = $('keyring');
+    var ks = state.keyring;
 
-    kr.classList.toggle('two', state.style !== 'one');
-    kr.classList.toggle('one', state.style === 'one');
+    kr.classList.toggle('two', ks.style !== 'one');
+    kr.classList.toggle('one', ks.style === 'one');
     kr.style.setProperty('--base', preset.base.hex);
     kr.style.setProperty('--base-dark', darken(preset.base.hex, 0.22));
     kr.style.setProperty('--letter', preset.letter.hex);
     kr.style.setProperty('--one', one.hex);
     kr.style.setProperty('--one-dark', darken(one.hex, 0.30));
-    kr.style.setProperty('--hole-px', state.hole === '3.0' ? '22px' : '20px');
+    kr.style.setProperty('--hole-px', ks.hole === '3.0' ? '22px' : '20px');
 
-    var name = state.name.trim() || t('nameFallback');
-    var bottom = state.bottom.trim();
+    var name = ks.name.trim() || t('nameFallback');
+    var bottom = ks.bottom.trim();
     var texts = $('texts');
     texts.style.fontFamily = font.family;
     texts.style.fontWeight = '400';
 
-    var eff = Math.max((state.name.trim().length || 2) + (state.heart ? 1 : 0), bottom.length * 0.45, 1);
+    var eff = Math.max((ks.name.trim().length || 2) + (ks.heart ? 1 : 0), bottom.length * 0.45, 1);
     var scale = 1;
     if (eff > 10) scale = 0.68;
     else if (eff > 8) scale = 0.78;
@@ -622,23 +874,130 @@
     texts.style.setProperty('--scale', String(scale));
 
     $('topText').textContent = name;
-    $('heartIcon').classList.toggle('off', !state.heart);
+    $('heartIcon').classList.toggle('off', !ks.heart);
     var lb = $('lineBottom');
     lb.style.display = bottom ? 'flex' : 'none';
     $('lineBottomText').textContent = bottom;
+  }
 
-    $('holeTag').textContent = t('holeTagPrefix') + state.hole + 'mm';
+  function updateTagPreview(font, preset){
+    var ts = state.tag;
+    var isBag = ts.mode === 'bag';
+    var tp = $('tagPreview');
+    tp.classList.toggle('bag', isBag);
+    tp.style.setProperty('--base', preset.base.hex);
+    tp.style.setProperty('--base-dark', darken(preset.base.hex, 0.22));
+    tp.style.setProperty('--letter', preset.letter.hex);
 
-    var styleTxt = state.style === 'one' ? t('styleOneName') : t('styleTwoName');
-    var colTxt = state.style === 'one' ? (colorName(one) + t('singleSuffix')) : presetName(preset);
-    $('specNote').textContent = styleTxt + ' · ' + fontLabel(font) + ' · ' + colTxt + ' · ' + t('holeWord') + ' ' + state.hole + 'mm · ' + t('sizeNote');
+    var tt = $('tagTexts');
+    tt.style.fontFamily = font.family;
+    var txt = ts.text.trim() || t('nameFallback');
+    $('tagText').textContent = txt;
+    $('tagHeart').classList.toggle('off', !ts.heart);
+
+    var eff = (ts.text.trim().length || 2) + (ts.heart ? 1 : 0);
+    var sc = 1;
+    if (eff > 10) sc = 0.62;
+    else if (eff > 8) sc = 0.74;
+    else if (eff > 6) sc = 0.86;
+    else if (eff > 5) sc = 0.94;
+    tt.style.setProperty('--scale', String(sc));
+  }
+
+  function updatePlaquePreview(font, preset){
+    var content = plaqueContent();
+    var isHeart = content.shape === 'heart';
+    var pp = $('plaquePreview');
+    pp.style.setProperty('--base', preset.base.hex);
+    pp.style.setProperty('--base-dark', darken(preset.base.hex, 0.22));
+    pp.style.setProperty('--letter', preset.letter.hex);
+
+    $('plaqueHeart').style.display = isHeart ? 'flex' : 'none';
+    $('plaqueRect').style.display = isHeart ? 'none' : 'flex';
+
+    if (isHeart){
+      var hl = $('heartLines');
+      hl.style.fontFamily = font.family;
+      hl.textContent = '';
+      var lines = content.lines || [];
+      for (var i=0;i<lines.length;i++){
+        var d = document.createElement('div');
+        d.className = 'hl';
+        d.textContent = lines[i];
+        hl.appendChild(d);
+      }
+      hl.style.setProperty('--hscale', '1');
+    } else {
+      var pt = $('plaqueText');
+      pt.style.fontFamily = font.family;
+      var txt = content.text || t('plaqueFallback');
+      pt.textContent = txt;
+      var len = txt.length;
+      var s = 1;
+      if (len > 16) s = 0.52;
+      else if (len > 13) s = 0.62;
+      else if (len > 11) s = 0.72;
+      else if (len > 9) s = 0.82;
+      else if (len > 7) s = 0.92;
+      pt.style.setProperty('--scale', String(s));
+    }
+  }
+
+  function updateSpecAndTag(font, preset){
+    var one = singleColorOf(preset);
+    if (state.tab === 'keyring'){
+      var ks = state.keyring;
+      $('holeTag').textContent = t('holeTagPrefix') + ks.hole + 'mm';
+      var styleTxt = ks.style === 'one' ? t('styleOneName') : t('styleTwoName');
+      var colTxt = ks.style === 'one' ? (colorName(one) + t('singleSuffix')) : presetName(preset);
+      $('specNote').textContent = styleTxt + ' · ' + fontLabel(font) + ' · ' + colTxt + ' · ' + t('holeWord') + ' ' + ks.hole + 'mm · ' + t('sizeNote');
+    } else if (state.tab === 'magnet'){
+      var isBag = state.tag.mode === 'bag';
+      $('holeTag').textContent = t(isBag ? 'tagBagTag' : 'tagMagnetTag');
+      $('specNote').textContent = t(isBag ? 'catBag' : 'catMagnet') + ' · ' + fontLabel(font) + ' · ' + presetName(preset) + ' · ' + t(isBag ? 'bagSizeNote' : 'magSizeNote');
+    } else {
+      var content = plaqueContent();
+      $('holeTag').textContent = t(content.shape === 'heart' ? 'plaqueHeartTag' : 'plaqueRectTag');
+      var shapeTxt = content.shape === 'heart' ? t('plaqueHeartSpec') : t('plaqueRectSpec');
+      $('specNote').textContent = t('catPlaque') + ' · ' + shapeTxt + ' · ' + fontLabel(font) + ' · ' + presetName(preset);
+    }
+  }
+
+  function updatePreview(){
+    var font = getFont(state.fontId);
+    var preset = getPreset(state.presetId);
+    $('keyring').style.display = state.tab === 'keyring' ? '' : 'none';
+    $('tagPreview').style.display = state.tab === 'magnet' ? '' : 'none';
+    $('plaquePreview').style.display = state.tab === 'plaque' ? '' : 'none';
+
+    if (state.tab === 'keyring') updateKeyringPreview(font, preset);
+    else if (state.tab === 'magnet') updateTagPreview(font, preset);
+    else updatePlaquePreview(font, preset);
+    updateSpecAndTag(font, preset);
+  }
+
+  function syncPlaqueButtons(){
+    var btns = document.querySelectorAll('#plaquePresets .plaque-preset');
+    for (var i=0;i<btns.length;i++){
+      var on = btns[i].dataset.preset === state.plaque.presetId;
+      btns[i].classList.toggle('active', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
   }
 
   function syncButtons(){
-    $('styleTwo').classList.toggle('active', state.style === 'two');
-    $('styleOne').classList.toggle('active', state.style === 'one');
-    $('styleTwo').setAttribute('aria-pressed', state.style === 'two' ? 'true' : 'false');
-    $('styleOne').setAttribute('aria-pressed', state.style === 'one' ? 'true' : 'false');
+    var ks = state.keyring;
+    $('styleTwo').classList.toggle('active', ks.style === 'two');
+    $('styleOne').classList.toggle('active', ks.style === 'one');
+    $('styleTwo').setAttribute('aria-pressed', ks.style === 'two' ? 'true' : 'false');
+    $('styleOne').setAttribute('aria-pressed', ks.style === 'one' ? 'true' : 'false');
+
+    var tagBtns = [$('tagMagnet'), $('tagBag')];
+    for (var tb=0; tb<tagBtns.length; tb++){
+      var onT = (tb === 0 ? state.tag.mode === 'magnet' : state.tag.mode === 'bag');
+      tagBtns[tb].classList.toggle('active', onT);
+      tagBtns[tb].setAttribute('aria-pressed', onT ? 'true' : 'false');
+    }
 
     var fchips = document.querySelectorAll('#fontChips .chip');
     for (var i=0;i<fchips.length;i++) fchips[i].classList.toggle('active', fchips[i].dataset.font === state.fontId);
@@ -648,10 +1007,30 @@
 
     var holes = document.querySelectorAll('#holeBtns .seg-btn');
     for (var k=0;k<holes.length;k++){
-      var on = holes[k].dataset.hole === state.hole;
-      holes[k].classList.toggle('active', on);
-      holes[k].setAttribute('aria-pressed', on ? 'true' : 'false');
+      var onH = holes[k].dataset.hole === ks.hole;
+      holes[k].classList.toggle('active', onH);
+      holes[k].setAttribute('aria-pressed', onH ? 'true' : 'false');
     }
+
+    syncPlaqueButtons();
+  }
+
+  /* ---------- tabs ---------- */
+  function setTab(tab){
+    if (tab !== 'keyring' && tab !== 'magnet' && tab !== 'plaque') tab = 'keyring';
+    state.tab = tab;
+    var tabs = document.querySelectorAll('.tab');
+    for (var i=0;i<tabs.length;i++){
+      var on = tabs[i].dataset.tab === tab;
+      tabs[i].classList.toggle('active', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    $('panelKeyring').hidden = tab !== 'keyring';
+    $('panelMagnet').hidden = tab !== 'magnet';
+    $('panelPlaque').hidden = tab !== 'plaque';
+    $('holeGroup').style.display = tab === 'keyring' ? '' : 'none';
+    syncButtons();
+    updatePreview();
   }
 
   /* ---------- build controls ---------- */
@@ -699,28 +1078,102 @@
     });
   }
 
+  function plaqueChipLabel(p){
+    return plaquePresetTitle(p);
+  }
+
+  function renderPlaquePresets(){
+    var box = $('plaquePresets');
+    box.textContent = '';
+    PLAQUE_PRESETS.forEach(function(p){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'plaque-preset' + (state.plaque.presetId === p.id ? ' active' : '');
+      b.dataset.preset = p.id;
+      b.setAttribute('aria-pressed', state.plaque.presetId === p.id ? 'true' : 'false');
+      var em = document.createElement('span'); em.className = 'pp-emoji'; em.textContent = p.emoji;
+      var tx = document.createElement('span'); tx.className = 'pp-text'; tx.textContent = plaqueChipLabel(p);
+      b.appendChild(em); b.appendChild(tx);
+      b.addEventListener('click', function(){
+        state.plaque.presetId = p.id;
+        state.plaque.custom = '';
+        plaqueInput.value = '';
+        lastPlaquePreset = p.id;
+        syncButtons();
+        updatePreview();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function renderTagQuickChips(){
+    var box = $('tagQuickChips');
+    box.textContent = '';
+    TAG_QUICK.forEach(function(q){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.style.fontFamily = "'Jua', sans-serif";
+      b.style.fontSize = '15px';
+      b.dataset.quick = q.ko;
+      b.textContent = (lang === 'en' && q.en) ? (q.ko + ' · ' + q.en) : q.ko;
+      b.addEventListener('click', function(){
+        state.tag.text = q.ko;
+        tagInput.value = q.ko;
+        updatePreview();
+      });
+      box.appendChild(b);
+    });
+  }
+
   /* ---------- cart ---------- */
   function sanitizeItem(it){
     if (!it || typeof it !== 'object') return null;
-    var name = String(it.name || '').trim();
-    if (!name) return null;
-    return {
-      id: String(it.id || ('k' + Date.now() + Math.random().toString(36).slice(2,6))),
-      name: name.slice(0, 20),
-      bottom: String(it.bottom || '').trim().slice(0, 24),
+    var cat = (it.cat === 'magnet' || it.cat === 'bag' || it.cat === 'plaque') ? it.cat : 'keyring';
+    var text = String(it.text != null ? it.text : (it.name || '')).trim();
+    var item = {
+      id: String(it.id || ('g' + Date.now() + Math.random().toString(36).slice(2,6))),
+      cat: cat,
+      text: text,
       heart: !!it.heart,
-      style: it.style === 'one' ? 'one' : 'two',
       fontId: getFont(it.fontId).id,
-      presetId: getPreset(it.presetId).id,
-      hole: it.hole === '3.0' ? '3.0' : '2.8'
+      presetId: getPreset(it.presetId).id
     };
+    if (cat === 'keyring'){
+      if (!text) return null;
+      item.text = text.slice(0, 20);
+      item.bottom = String(it.bottom || '').trim().slice(0, 24);
+      item.style = it.style === 'one' ? 'one' : 'two';
+      item.hole = it.hole === '3.0' ? '3.0' : '2.8';
+    } else if (cat === 'magnet' || cat === 'bag'){
+      if (!text) return null;
+      item.text = text.slice(0, 20);
+    } else {
+      var pid = it.plaquePresetId;
+      if (pid !== 'love13' && pid !== 'godislove' && pid !== 'welldone' && pid !== 'thanks' && pid !== 'custom') pid = 'custom';
+      if (pid === 'custom' && !text) return null;
+      item.plaquePresetId = pid;
+      item.heart = false;
+      if (pid !== 'custom') item.text = plaquePresetText(getPlaquePreset(pid));
+      else item.text = text.slice(0, 28);
+    }
+    return item;
   }
   function loadCart(){
     try {
       var raw = localStorage.getItem(CART_KEY);
-      var arr = raw ? JSON.parse(raw) : [];
-      if (Array.isArray(arr)) {
-        cart = arr.map(sanitizeItem).filter(Boolean);
+      if (raw){
+        var arr = JSON.parse(raw);
+        if (Array.isArray(arr)) cart = arr.map(sanitizeItem).filter(Boolean);
+      } else {
+        var oldRaw = localStorage.getItem(OLD_CART_KEY);
+        if (oldRaw){
+          var oldArr = JSON.parse(oldRaw);
+          if (Array.isArray(oldArr)){
+            cart = oldArr.map(sanitizeItem).filter(Boolean);
+            saveCart();
+          }
+        }
       }
     } catch (e) { cart = []; }
   }
@@ -731,20 +1184,43 @@
   function updateControlLabels(){
     var fchips = document.querySelectorAll('#fontChips .chip');
     for (var i=0;i<fchips.length;i++) fchips[i].textContent = fontLabel(getFont(fchips[i].dataset.font));
-    var pnames = document.querySelectorAll('#colorPresets .preset .pname');
     var presets = document.querySelectorAll('#colorPresets .preset');
     for (var j=0;j<presets.length;j++){
       var nm = presets[j].querySelector('.pname');
       if (nm) nm.textContent = presetName(getPreset(presets[j].dataset.preset));
     }
+    renderPlaquePresets();
+    renderTagQuickChips();
   }
 
-  function itemMeta(it){
+  function itemCategoryLabel(it){
+    return t(it.cat === 'keyring' ? 'catKeyring' : it.cat === 'magnet' ? 'catMagnet' : it.cat === 'bag' ? 'catBag' : 'catPlaque');
+  }
+  function itemCategoryEmoji(it){
+    return it.cat === 'keyring' ? '🔑' : it.cat === 'magnet' ? '🧲' : it.cat === 'bag' ? '🎒' : '✨';
+  }
+  function itemTitle(it){
+    if (it.cat === 'plaque'){
+      if (it.plaquePresetId === 'custom') return it.text;
+      var p = getPlaquePreset(it.plaquePresetId);
+      return p.emoji + ' ' + plaquePresetTitle(p);
+    }
+    return it.text + (it.heart ? ' ♥' : '');
+  }
+  function itemMetaBody(it){
     var font = getFont(it.fontId);
     var preset = getPreset(it.presetId);
-    var styleTxt = it.style === 'one' ? t('styleOneName') : t('styleTwoName');
-    var colTxt = it.style === 'one' ? (colorName(singleColorOf(preset)) + t('singleSuffix')) : presetName(preset);
-    return styleTxt + ' · ' + fontShort(font) + ' · ' + colTxt + ' · ' + t('holeWord') + ' ' + it.hole + 'mm';
+    if (it.cat === 'keyring'){
+      var styleTxt = it.style === 'one' ? t('styleOneName') : t('styleTwoName');
+      var colTxt = it.style === 'one' ? (colorName(singleColorOf(preset)) + t('singleSuffix')) : presetName(preset);
+      return styleTxt + ' · ' + fontShort(font) + ' · ' + colTxt + ' · ' + t('holeWord') + ' ' + it.hole + 'mm';
+    }
+    if (it.cat === 'magnet' || it.cat === 'bag'){
+      var isBag = it.cat === 'bag';
+      return fontShort(font) + ' · ' + presetName(preset) + ' · ' + t(isBag ? 'bagSizeNote' : 'magSizeNote');
+    }
+    var shape = it.plaquePresetId === 'custom' ? 'rect' : getPlaquePreset(it.plaquePresetId).shape;
+    return (shape === 'heart' ? t('plaqueHeartSpec') : t('plaqueRectSpec')) + ' · ' + fontShort(font) + ' · ' + presetName(preset);
   }
 
   function buildOrderItem(it, idx){
@@ -761,32 +1237,39 @@
     num.textContent = String(idx + 1);
     var nm = document.createElement('span');
     nm.className = 'oi-name';
-    nm.style.fontFamily = getFont(it.fontId).family;
-    nm.style.fontWeight = '400';
-    nm.textContent = it.name + (it.heart ? ' ♥' : '');
+    if (it.cat !== 'plaque' || it.plaquePresetId === 'custom'){
+      nm.style.fontFamily = getFont(it.fontId).family;
+      nm.style.fontWeight = '400';
+    }
+    nm.textContent = itemTitle(it);
     title.appendChild(num); title.appendChild(nm);
     main.appendChild(title);
 
-    if (it.bottom) {
+    if (it.cat === 'keyring' && it.bottom) {
       var bm = document.createElement('div');
       bm.className = 'oi-meta';
       bm.textContent = t('bottomPrefix') + it.bottom;
       main.appendChild(bm);
     }
-    var meta = document.createElement('div');
-    meta.className = 'oi-meta';
-    meta.textContent = itemMeta(it);
-    main.appendChild(meta);
+
+    var catLine = document.createElement('div');
+    catLine.className = 'oi-meta';
+    var badge = document.createElement('span');
+    badge.className = 'oi-cat';
+    badge.textContent = itemCategoryEmoji(it) + ' ' + itemCategoryLabel(it);
+    catLine.appendChild(badge);
+    catLine.appendChild(document.createTextNode(' ' + itemMetaBody(it)));
+    main.appendChild(catLine);
 
     var actions = document.createElement('div');
     actions.className = 'oi-actions';
     var edit = document.createElement('button');
     edit.type = 'button'; edit.className = 'icon-btn'; edit.textContent = t('editTxt');
-    edit.setAttribute('aria-label', it.name + t('editAriaSuffix'));
+    edit.setAttribute('aria-label', itemTitle(it) + t('editAriaSuffix'));
     edit.addEventListener('click', function(){ loadItem(it.id); });
     var del = document.createElement('button');
     del.type = 'button'; del.className = 'icon-btn del'; del.textContent = '✕';
-    del.setAttribute('aria-label', it.name + t('delAriaSuffix'));
+    del.setAttribute('aria-label', itemTitle(it) + t('delAriaSuffix'));
     del.addEventListener('click', function(){
       cart = cart.filter(function(x){ return x.id !== it.id; });
       saveCart(); renderCart();
@@ -827,15 +1310,38 @@
   }
 
   function currentItem(){
+    if (state.tab === 'keyring'){
+      return {
+        id: 'current',
+        cat: 'keyring',
+        text: state.keyring.name.trim(),
+        bottom: state.keyring.bottom.trim(),
+        heart: state.keyring.heart,
+        style: state.keyring.style,
+        hole: state.keyring.hole,
+        fontId: state.fontId,
+        presetId: state.presetId
+      };
+    }
+    if (state.tab === 'magnet'){
+      return {
+        id: 'current',
+        cat: state.tag.mode === 'bag' ? 'bag' : 'magnet',
+        text: state.tag.text.trim(),
+        heart: state.tag.heart,
+        fontId: state.fontId,
+        presetId: state.presetId
+      };
+    }
+    var content = plaqueContent();
     return {
       id: 'current',
-      name: state.name.trim(),
-      bottom: state.bottom.trim(),
-      heart: state.heart,
-      style: state.style,
+      cat: 'plaque',
+      plaquePresetId: content.presetId,
+      text: content.presetId === 'custom' ? state.plaque.custom.trim() : content.text,
+      heart: false,
       fontId: state.fontId,
-      presetId: state.presetId,
-      hole: state.hole
+      presetId: state.presetId
     };
   }
 
@@ -843,32 +1349,47 @@
     var it = null;
     for (var i=0;i<cart.length;i++) if (cart[i].id === id) it = cart[i];
     if (!it) return;
-    state = {
-      name: it.name, bottom: it.bottom || '', heart: !!it.heart,
-      style: it.style, fontId: it.fontId, presetId: it.presetId, hole: it.hole
-    };
-    nameInput.value = state.name;
-    bottomInput.value = state.bottom;
-    heartToggle.checked = state.heart;
-    syncButtons();
-    updatePreview();
+    state.fontId = it.fontId;
+    state.presetId = it.presetId;
+    if (it.cat === 'keyring'){
+      state.keyring = { name: it.text, bottom: it.bottom || '', heart: !!it.heart, style: it.style, hole: it.hole };
+      nameInput.value = state.keyring.name;
+      bottomInput.value = state.keyring.bottom;
+      heartToggle.checked = state.keyring.heart;
+      setTab('keyring');
+    } else if (it.cat === 'magnet' || it.cat === 'bag'){
+      state.tag = { mode: it.cat === 'bag' ? 'bag' : 'magnet', text: it.text, heart: !!it.heart };
+      tagInput.value = state.tag.text;
+      tagHeartToggle.checked = state.tag.heart;
+      setTab('magnet');
+    } else {
+      state.plaque.presetId = it.plaquePresetId;
+      state.plaque.custom = it.plaquePresetId === 'custom' ? it.text : '';
+      plaqueInput.value = state.plaque.custom;
+      if (it.plaquePresetId !== 'custom') lastPlaquePreset = it.plaquePresetId;
+      setTab('plaque');
+    }
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
     showToast(t('toastLoaded'), 'ok', 2600);
   }
 
+  function currentMissing(){
+    if (state.tab === 'keyring'){
+      if (!state.keyring.name.trim()) return { msg: t('toastNeedName'), el: nameInput };
+    } else if (state.tab === 'magnet'){
+      if (!state.tag.text.trim()) return { msg: t('toastNeedText'), el: tagInput };
+    } else if (state.plaque.presetId === 'custom' && !state.plaque.custom.trim()){
+      return { msg: t('toastNeedPlaque'), el: plaqueInput };
+    }
+    return null;
+  }
+
   function addToCart(){
-    var name = state.name.trim();
-    if (!name) { showToast(t('toastNeedName')); nameInput.focus(); return; }
-    cart.push({
-      id: 'k' + Date.now() + Math.random().toString(36).slice(2,6),
-      name: name.slice(0, 20),
-      bottom: state.bottom.trim().slice(0, 24),
-      heart: state.heart,
-      style: state.style,
-      fontId: state.fontId,
-      presetId: state.presetId,
-      hole: state.hole
-    });
+    var miss = currentMissing();
+    if (miss) { showToast(miss.msg); miss.el.focus(); return; }
+    var item = currentItem();
+    item.id = 'g' + Date.now() + Math.random().toString(36).slice(2,6);
+    cart.push(item);
     saveCart();
     renderCart();
     orderCountEl.classList.remove('bump');
@@ -880,39 +1401,47 @@
   /* ---------- order text + copy ---------- */
   function buildOrderText(items){
     var lines = [];
-    if (lang === 'en') {
-      lines.push('🛍️ K-Hangul 3D Keyring Order');
-      lines.push('Total: ' + items.length + (items.length === 1 ? ' item' : ' items'));
-      lines.push('');
-      items.forEach(function(it, i){
-        var font = getFont(it.fontId);
-        var preset = getPreset(it.presetId);
-        lines.push((i + 1) + '. ' + (it.name || '(no name)') + (it.heart ? ' ♥' : ''));
-        if (it.bottom) lines.push('   · Bottom line: ' + it.bottom);
-        lines.push('   · Style: ' + (it.style === 'one' ? '1-Color Unified' : '2-Color Outline (Base + Text)'));
-        lines.push('   · Font: ' + fontLabel(font));
-        lines.push('   · Colors: ' + colorText(it.style, preset));
-        lines.push('   · Hole: ' + it.hole + 'mm');
-        lines.push('');
-      });
-      lines.push('Please confirm my order. Thank you!');
-      return lines.join('\n');
-    }
-    lines.push('🛍️ K-한글 3D 키링 주문');
-    lines.push('총 ' + items.length + '개');
+    var isEn = lang === 'en';
+    lines.push(t('orderHeading'));
+    lines.push(t('orderTotalPrefix') + items.length + t('orderTotalSuffix'));
     lines.push('');
     items.forEach(function(it, i){
       var font = getFont(it.fontId);
       var preset = getPreset(it.presetId);
-      lines.push((i + 1) + '. ' + (it.name || '(이름 없음)') + (it.heart ? ' ♥' : ''));
-      if (it.bottom) lines.push('   · 아래 문구: ' + it.bottom);
-      lines.push('   · 스타일: ' + (it.style === 'one' ? '단색 글자일체형' : '2색 윤곽형 (바탕판+글자)'));
-      lines.push('   · 글씨체: ' + fontLabel(font));
-      lines.push('   · 색상: ' + colorText(it.style, preset));
-      lines.push('   · 고리 구멍: ' + it.hole + 'mm');
+      var title = itemTitle(it);
+      if (it.cat === 'plaque'){
+        var p = it.plaquePresetId === 'custom' ? null : getPlaquePreset(it.plaquePresetId);
+        lines.push((i + 1) + '. [' + t('catPlaque') + '] ' + title);
+        if (p && p.shape === 'heart'){
+          lines.push('   · ' + t('lblPhrase') + ': ' + plaquePresetLines(p).join(' / '));
+          lines.push('   · ' + t('lblConfig') + ': ' + t('plaqueHeartSpec'));
+        } else {
+          if (p) lines.push('   · ' + t('lblPhrase') + ': ' + plaquePresetText(p));
+          lines.push('   · ' + t('lblConfig') + ': ' + t('plaqueRectSpec'));
+        }
+        lines.push('   · ' + t('lblFont') + ': ' + fontLabel(font));
+        lines.push('   · ' + t('lblColor') + ': ' + colorText('two', preset));
+      } else if (it.cat === 'magnet' || it.cat === 'bag'){
+        var isBag = it.cat === 'bag';
+        lines.push((i + 1) + '. [' + (isBag ? t('catBag') : t('catMagnet')) + '] ' + it.text + (it.heart ? ' ♥' : ''));
+        if (isBag){
+          lines.push('   · ' + t('lblStrapHole') + ': 4.0mm');
+        } else {
+          lines.push('   · ' + t('lblBacking') + ': ' + t('lblBackingMagnet'));
+        }
+        lines.push('   · ' + t('lblFont') + ': ' + fontLabel(font));
+        lines.push('   · ' + t('lblColor') + ': ' + colorText('two', preset));
+      } else {
+        lines.push((i + 1) + '. [' + t('catKeyring') + '] ' + (it.text || t('nameFallback')) + (it.heart ? ' ♥' : ''));
+        if (it.bottom) lines.push('   · ' + t('lblBottom') + ': ' + it.bottom);
+        lines.push('   · ' + t('lblStyle') + ': ' + (it.style === 'one' ? t('styleOneName') : t('styleTwoName') + (isEn ? ' (Base + Text)' : ' (바탕판+글자)')));
+        lines.push('   · ' + t('lblFont') + ': ' + fontLabel(font));
+        lines.push('   · ' + t('lblColor') + ': ' + colorText(it.style, preset));
+        lines.push('   · ' + t('lblHole') + ': ' + it.hole + 'mm');
+      }
       lines.push('');
     });
-    lines.push('주문 내용 확인 부탁드립니다!');
+    lines.push(t('orderFooter'));
     return lines.join('\n');
   }
 
@@ -920,10 +1449,9 @@
     var usingFallbackItem = cart.length === 0;
     var items = usingFallbackItem ? [currentItem()] : cart.slice();
 
-    if (usingFallbackItem && !items[0].name) {
-      showToast(t('toastNeedName'));
-      nameInput.focus();
-      return;
+    if (usingFallbackItem){
+      var miss = currentMissing();
+      if (miss) { showToast(miss.msg); miss.el.focus(); return; }
     }
 
     lastOrderItems = items;
@@ -968,23 +1496,44 @@
   }
 
   /* ---------- events ---------- */
-  nameInput.addEventListener('input', function(){ state.name = nameInput.value; updatePreview(); });
-  bottomInput.addEventListener('input', function(){ state.bottom = bottomInput.value; updatePreview(); });
-  heartToggle.addEventListener('change', function(){ state.heart = heartToggle.checked; updatePreview(); });
+  var tabBtns = document.querySelectorAll('.tab');
+  for (var ti=0; ti<tabBtns.length; ti++){
+    (function(btn){ btn.addEventListener('click', function(){ if (btn.dataset.tab !== state.tab) setTab(btn.dataset.tab); }); })(tabBtns[ti]);
+  }
 
-  $('styleTwo').addEventListener('click', function(){ state.style = 'two'; syncButtons(); updatePreview(); });
-  $('styleOne').addEventListener('click', function(){ state.style = 'one'; syncButtons(); updatePreview(); });
+  nameInput.addEventListener('input', function(){ state.keyring.name = nameInput.value; updatePreview(); });
+  bottomInput.addEventListener('input', function(){ state.keyring.bottom = bottomInput.value; updatePreview(); });
+  heartToggle.addEventListener('change', function(){ state.keyring.heart = heartToggle.checked; updatePreview(); });
+
+  $('styleTwo').addEventListener('click', function(){ state.keyring.style = 'two'; syncButtons(); updatePreview(); });
+  $('styleOne').addEventListener('click', function(){ state.keyring.style = 'one'; syncButtons(); updatePreview(); });
 
   var holeBtns = document.querySelectorAll('#holeBtns .seg-btn');
   for (var h=0; h<holeBtns.length; h++) {
     (function(btn){
       btn.addEventListener('click', function(){
-        state.hole = btn.dataset.hole === '3.0' ? '3.0' : '2.8';
+        state.keyring.hole = btn.dataset.hole === '3.0' ? '3.0' : '2.8';
         syncButtons();
         updatePreview();
       });
     })(holeBtns[h]);
   }
+
+  $('tagMagnet').addEventListener('click', function(){ state.tag.mode = 'magnet'; syncButtons(); updatePreview(); });
+  $('tagBag').addEventListener('click', function(){ state.tag.mode = 'bag'; syncButtons(); updatePreview(); });
+  tagInput.addEventListener('input', function(){ state.tag.text = tagInput.value; updatePreview(); });
+  tagHeartToggle.addEventListener('change', function(){ state.tag.heart = tagHeartToggle.checked; updatePreview(); });
+
+  plaqueInput.addEventListener('input', function(){
+    state.plaque.custom = plaqueInput.value;
+    if (plaqueInput.value.trim()){
+      state.plaque.presetId = 'custom';
+    } else if (state.plaque.presetId === 'custom'){
+      state.plaque.presetId = lastPlaquePreset || 'love13';
+    }
+    syncPlaqueButtons();
+    updatePreview();
+  });
 
   $('addBtn').addEventListener('click', addToCart);
   $('copyBtn').addEventListener('click', copyOrder);
@@ -1066,6 +1615,7 @@
   buildFontChips();
   buildPresets();
   applyLanguage();
+  setTab('keyring');
 })();
 </script>
 </body>
