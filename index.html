@@ -658,7 +658,7 @@
       tagMagnetTag: '🧲 자석 매립 · 구멍 없음', tagBagTag: '🎒 스트랩 홀 4.0mm',
       plaqueHeartTag: '💖 하트 워드아트 + 받침대', plaqueRectTag: '✨ 탁상 명패 + 받침대',
       magSizeNote: '약 65×26mm · 자석 매립', bagSizeNote: '약 78×30mm · 스트랩 홀 4.0mm',
-      plaqueHeartSpec: '하트 워드아트 + 받침대', plaqueRectSpec: '탁상 명패 + 받침대',
+      plaqueHeartSpec: '하트 워드아트 + 받침대', plaqueRectSpec: '탁상 명패 + 받침대', plaqueRectSpecShort: '받침대 포함',
       plaqueFallback: '문구를 입력해 주세요',
       plaqueLove13Title: '고린도전서 13장 하트 명패',
       orderHeading: '🛍️ K-한글 3D 굿즈 주문',
@@ -724,7 +724,7 @@
       tagMagnetTag: '🧲 Magnet backing · no hole', tagBagTag: '🎒 Strap hole 4.0mm',
       plaqueHeartTag: '💖 Heart word-art + stand', plaqueRectTag: '✨ Desk plaque + stand',
       magSizeNote: 'approx. 65×26mm · magnet backing', bagSizeNote: 'approx. 78×30mm · 4.0mm strap hole',
-      plaqueHeartSpec: 'Heart word-art + stand', plaqueRectSpec: 'Desk plaque + stand',
+      plaqueHeartSpec: 'Heart word-art + stand', plaqueRectSpec: 'Desk plaque + stand', plaqueRectSpecShort: 'stand included',
       plaqueFallback: 'Enter a phrase',
       plaqueLove13Title: '1 Corinthians 13 Heart Plaque',
       orderHeading: '🛍️ K-Hangul 3D Goods Order',
@@ -958,7 +958,7 @@
     } else {
       var content = plaqueContent();
       $('holeTag').textContent = t(content.shape === 'heart' ? 'plaqueHeartTag' : 'plaqueRectTag');
-      var shapeTxt = content.shape === 'heart' ? t('plaqueHeartSpec') : t('plaqueRectSpec');
+      var shapeTxt = content.shape === 'heart' ? t('plaqueHeartSpec') : t('plaqueRectSpecShort');
       $('specNote').textContent = t('catPlaque') + ' · ' + shapeTxt + ' · ' + fontLabel(font) + ' · ' + presetName(preset);
     }
   }
